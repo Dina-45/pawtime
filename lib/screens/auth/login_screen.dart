@@ -33,7 +33,7 @@ class _LoginScreenState extends State<LoginScreen> {
       prefixIcon: Icon(icon),
       suffixIcon: suffix,
       filled: true,
-      fillColor: Colors.white,
+      fillColor: AppColors.card(context),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
         borderSide: BorderSide.none,
@@ -93,7 +93,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     const SizedBox(height: 28),
                     TextField(
-                      style: const TextStyle(color: AppColors.navy),
+                      style: TextStyle(color: AppColors.text(context)),
                       controller: _emailController,
                       enabled: !loading,
                       keyboardType: TextInputType.emailAddress,
@@ -101,7 +101,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     const SizedBox(height: 14),
                     TextField(
-                      style: const TextStyle(color: AppColors.navy),
+                      style: TextStyle(color: AppColors.text(context)),
                       controller: _passwordController,
                       enabled: !loading,
                       obscureText: _hidePassword,
@@ -127,8 +127,8 @@ class _LoginScreenState extends State<LoginScreen> {
                           ? const Center(child: CircularProgressIndicator())
                           : FilledButton(
                               style: FilledButton.styleFrom(
-                                backgroundColor: AppColors.navy,
-                                foregroundColor: AppColors.lime,
+                                backgroundColor: AppColors.accent(context),
+                                foregroundColor: AppColors.onAccent(context),
                               ),
                               onPressed: () => context.read<AuthCubit>().login(
                                 _emailController.text,

@@ -161,10 +161,10 @@ class _DogDetailsScreenState extends State<DogDetailsScreen> {
                                   .map(
                                     (t) => Chip(
                                       label: Text(t),
-                                      backgroundColor: Colors.white,
+                                      backgroundColor: AppColors.card(context),
                                       side: BorderSide.none,
-                                      labelStyle: const TextStyle(
-                                        color: AppColors.navy,
+                                      labelStyle: TextStyle(
+                                        color: AppColors.text(context),
                                       ),
                                     ),
                                   )
@@ -188,11 +188,11 @@ class _DogDetailsScreenState extends State<DogDetailsScreen> {
                               width: double.infinity,
                               padding: const EdgeInsets.all(16),
                               decoration: BoxDecoration(
-                                color: Colors.white,
+                                color: AppColors.card(context),
                                 borderRadius: BorderRadius.circular(20),
                               ),
                               child: DefaultTextStyle.merge(
-                                style: const TextStyle(color: AppColors.navy),
+                                style: TextStyle(color: AppColors.text(context)),
                                 child: const Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
@@ -262,10 +262,10 @@ class _DogDetailsScreenState extends State<DogDetailsScreen> {
                                     ),
                                     decoration: BoxDecoration(
                                       color: selected
-                                          ? AppColors.navy
+                                          ? AppColors.accent(context)
                                           : (locked
                                                 ? Colors.grey.shade200
-                                                : Colors.white),
+                                                : AppColors.card(context)),
                                       borderRadius: BorderRadius.circular(18),
                                     ),
                                     child: Text(
@@ -273,8 +273,8 @@ class _DogDetailsScreenState extends State<DogDetailsScreen> {
                                       style: TextStyle(
                                         fontWeight: FontWeight.w700,
                                         color: selected
-                                            ? Colors.white
-                                            : AppColors.navy,
+                                            ? AppColors.onAccent(context)
+                                            : AppColors.text(context),
                                       ),
                                     ),
                                   ),
@@ -310,9 +310,10 @@ class _DogDetailsScreenState extends State<DogDetailsScreen> {
                     height: 54,
                     child: FilledButton(
                       style: FilledButton.styleFrom(
-                        backgroundColor: AppColors.navy,
-                        foregroundColor: AppColors.lime,
-                        disabledBackgroundColor: Colors.grey.shade300,
+                        backgroundColor: AppColors.accent(context),
+                        foregroundColor: AppColors.onAccent(context),
+                        disabledBackgroundColor: AppColors.disabled(context),
+                        disabledForegroundColor: AppColors.muted,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(28),
                         ),

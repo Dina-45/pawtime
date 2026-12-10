@@ -53,7 +53,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       labelText: label,
       prefixIcon: Icon(icon),
       filled: true,
-      fillColor: Colors.white,
+      fillColor: AppColors.card(context),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
         borderSide: BorderSide.none,
@@ -134,8 +134,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 ),
                 const SizedBox(height: 14),
                 DropdownButtonFormField<String>(
-                  style: const TextStyle(color: AppColors.navy),
-                  dropdownColor: Colors.white,
+                  style: TextStyle(color: AppColors.text(context)),
+                  dropdownColor: AppColors.card(context),
                   initialValue: _role,
                   decoration: _decoration('Role', Icons.badge),
                   items: _roles
@@ -157,7 +157,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         contentPadding: EdgeInsets.zero,
                         controlAffinity: ListTileControlAffinity.leading,
                         value: _accepted,
-                        activeColor: AppColors.navy,
+                        activeColor: AppColors.accent(context),
                         title: const Text('I accept the Terms and Conditions'),
                         onChanged: (v) {
                           setState(() => _accepted = v ?? false);
@@ -184,8 +184,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   height: 54,
                   child: FilledButton(
                     style: FilledButton.styleFrom(
-                      backgroundColor: AppColors.navy,
-                      foregroundColor: AppColors.lime,
+                      backgroundColor: AppColors.accent(context),
+                      foregroundColor: AppColors.onAccent(context),
                     ),
                     onPressed: _submit,
                     child: const Text(

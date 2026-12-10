@@ -227,8 +227,8 @@ class _HomeScreenState extends State<HomeScreen> {
         Center(
           child: FilledButton.icon(
             style: FilledButton.styleFrom(
-              backgroundColor: AppColors.navy,
-              foregroundColor: AppColors.lime,
+              backgroundColor: AppColors.accent(context),
+              foregroundColor: AppColors.onAccent(context),
             ),
             onPressed: _resetCatalog,
             icon: const Icon(Icons.restore),

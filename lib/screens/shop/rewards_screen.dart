@@ -203,8 +203,8 @@ class _CartButton extends StatelessWidget {
     return inCart
         ? FilledButton.icon(
             style: FilledButton.styleFrom(
-              backgroundColor: AppColors.navy,
-              foregroundColor: AppColors.lime,
+              backgroundColor: AppColors.accent(context),
+              foregroundColor: AppColors.onAccent(context),
             ),
             onPressed: () => bloc.add(RemoveRewardEvent(reward.id)),
             icon: const Icon(Icons.check, size: 18),
@@ -230,9 +230,9 @@ class _ShelterRewardTile extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.card(context),
         borderRadius: BorderRadius.circular(20),
-        border: inCart ? Border.all(color: AppColors.navy, width: 2) : null,
+        border: inCart ? Border.all(color: AppColors.text(context), width: 2) : null,
       ),
       child: Row(
         children: [
@@ -248,9 +248,9 @@ class _ShelterRewardTile extends StatelessWidget {
               children: [
                 Text(
                   reward.name,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontWeight: FontWeight.w800,
-                    color: AppColors.navy,
+                    color: AppColors.text(context),
                   ),
                 ),
                 Text(
@@ -262,9 +262,9 @@ class _ShelterRewardTile extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   '${reward.cost} pts',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontWeight: FontWeight.w800,
-                    color: AppColors.navy,
+                    color: AppColors.text(context),
                   ),
                 ),
               ],
@@ -292,7 +292,7 @@ class _PartnerRewardTile extends StatelessWidget {
     );
 
     return Material(
-      color: Colors.white,
+      color: AppColors.card(context),
       borderRadius: BorderRadius.circular(20),
       child: InkWell(
         borderRadius: BorderRadius.circular(20),
@@ -301,7 +301,7 @@ class _PartnerRewardTile extends StatelessWidget {
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(20),
-            border: inCart ? Border.all(color: AppColors.navy, width: 2) : null,
+            border: inCart ? Border.all(color: AppColors.text(context), width: 2) : null,
           ),
           child: Row(
             children: [
@@ -322,9 +322,9 @@ class _PartnerRewardTile extends StatelessWidget {
                       product.title,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontWeight: FontWeight.w800,
-                        color: AppColors.navy,
+                        color: AppColors.text(context),
                       ),
                     ),
                     const SizedBox(height: 4),
@@ -344,9 +344,9 @@ class _PartnerRewardTile extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       '${product.pointsCost} pts',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontWeight: FontWeight.w800,
-                        color: AppColors.navy,
+                        color: AppColors.text(context),
                       ),
                     ),
                   ],
@@ -373,19 +373,19 @@ class _ErrorView extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.card(context),
         borderRadius: BorderRadius.circular(20),
       ),
       child: Column(
         children: [
           const Icon(Icons.wifi_off, size: 48, color: Colors.grey),
           const SizedBox(height: 8),
-          const Text(
+          Text(
             'Partner store is unavailable',
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w800,
-              color: AppColors.navy,
+              color: AppColors.text(context),
             ),
           ),
           const SizedBox(height: 4),
@@ -397,8 +397,8 @@ class _ErrorView extends StatelessWidget {
           const SizedBox(height: 12),
           ElevatedButton.icon(
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.navy,
-              foregroundColor: AppColors.lime,
+              backgroundColor: AppColors.accent(context),
+              foregroundColor: AppColors.onAccent(context),
             ),
             onPressed: onRetry,
             icon: const Icon(Icons.refresh),

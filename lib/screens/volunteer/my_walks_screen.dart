@@ -49,14 +49,14 @@ class _MyWalksScreenState extends State<MyWalksScreen> {
     showModalBottomSheet(
       context: context,
       showDragHandle: true,
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.card(context),
       builder: (sheetContext) => SafeArea(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(
-              textColor: AppColors.navy,
-              iconColor: AppColors.navy,
+              textColor: AppColors.text(context),
+              iconColor: AppColors.text(context),
               leading: const Icon(Icons.photo_camera),
               title: const Text('Take photo'),
               onTap: () {
@@ -65,8 +65,8 @@ class _MyWalksScreenState extends State<MyWalksScreen> {
               },
             ),
             ListTile(
-              textColor: AppColors.navy,
-              iconColor: AppColors.navy,
+              textColor: AppColors.text(context),
+              iconColor: AppColors.text(context),
               leading: const Icon(Icons.photo_library),
               title: const Text('Pick from gallery'),
               onTap: () {
@@ -273,8 +273,8 @@ class _MyWalksScreenState extends State<MyWalksScreen> {
               Expanded(
                 child: FilledButton.icon(
                   style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.navy,
-                    foregroundColor: AppColors.lime,
+                    backgroundColor: AppColors.accent(context),
+                    foregroundColor: AppColors.onAccent(context),
                     padding: const EdgeInsets.symmetric(vertical: 14),
                   ),
                   onPressed: () => _pickPhoto(ImageSource.camera),
@@ -309,7 +309,7 @@ class _MyWalksScreenState extends State<MyWalksScreen> {
           ),
           const Divider(height: 32),
           TextField(
-            style: const TextStyle(color: AppColors.navy),
+            style: TextStyle(color: AppColors.text(context)),
             controller: _captionController,
             textCapitalization: TextCapitalization.sentences,
             decoration: InputDecoration(
@@ -319,7 +319,7 @@ class _MyWalksScreenState extends State<MyWalksScreen> {
                   : 'e.g. Morning at the shelter',
               prefixIcon: const Icon(Icons.edit_note),
               filled: true,
-              fillColor: Colors.white,
+              fillColor: AppColors.card(context),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(16),
                 borderSide: BorderSide.none,
@@ -333,7 +333,8 @@ class _MyWalksScreenState extends State<MyWalksScreen> {
               style: FilledButton.styleFrom(
                 backgroundColor: AppColors.lime,
                 foregroundColor: AppColors.navy,
-                disabledBackgroundColor: Colors.grey.shade300,
+                disabledBackgroundColor: AppColors.disabled(context),
+                disabledForegroundColor: AppColors.muted,
               ),
               onPressed: (_photo != null && _position != null && !_locating)
                   ? () => _save(todayWalk)
@@ -381,7 +382,7 @@ class _MyWalksScreenState extends State<MyWalksScreen> {
         child: Container(
           height: 240,
           width: double.infinity,
-          color: Colors.white,
+          color: AppColors.card(context),
           child: photo == null
               ? const Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -409,7 +410,7 @@ class _MyWalksScreenState extends State<MyWalksScreen> {
 
     Widget child;
     if (_locating) {
-      child = const Row(
+      child = Row(
         children: [
           SizedBox(
             width: 20,
@@ -417,7 +418,7 @@ class _MyWalksScreenState extends State<MyWalksScreen> {
             child: CircularProgressIndicator(strokeWidth: 2),
           ),
           SizedBox(width: 12),
-          Text('Getting GPS lock...', style: TextStyle(color: AppColors.navy)),
+          Text('Getting GPS lock...', style: TextStyle(color: AppColors.text(context))),
         ],
       );
     } else if (position == null) {
@@ -452,7 +453,7 @@ class _MyWalksScreenState extends State<MyWalksScreen> {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.card(context),
         borderRadius: BorderRadius.circular(20),
       ),
       child: child,
@@ -480,9 +481,9 @@ class _InfoRow extends StatelessWidget {
           Expanded(
             child: Text(
               value,
-              style: const TextStyle(
+              style: TextStyle(
                 fontWeight: FontWeight.w700,
-                color: AppColors.navy,
+                color: AppColors.text(context),
               ),
             ),
           ),
@@ -562,7 +563,7 @@ class _DiaryTile extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.card(context),
         borderRadius: BorderRadius.circular(18),
       ),
       child: Row(
@@ -577,7 +578,7 @@ class _DiaryTile extends StatelessWidget {
               errorBuilder: (_, _, _) => Container(
                 width: 64,
                 height: 64,
-                color: AppColors.background,
+                color: AppColors.chip(context),
                 child: const Icon(Icons.broken_image, color: Colors.grey),
               ),
             ),
@@ -591,9 +592,9 @@ class _DiaryTile extends StatelessWidget {
                   entry.caption,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontWeight: FontWeight.w800,
-                    color: AppColors.navy,
+                    color: AppColors.text(context),
                   ),
                 ),
                 Text(

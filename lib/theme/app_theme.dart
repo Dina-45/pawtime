@@ -16,7 +16,12 @@ class AppTheme {
     ColorScheme.fromSeed(
       seedColor: AppColors.navy,
       brightness: Brightness.dark,
-    ).copyWith(primary: AppColors.lime, onPrimary: AppColors.navy),
+    ).copyWith(
+      primary: AppColors.lime,
+      onPrimary: AppColors.navy,
+      onSurface: AppColors.darkText,
+      surface: AppColors.darkCard,
+    ),
     AppColors.darkBackground,
   );
 

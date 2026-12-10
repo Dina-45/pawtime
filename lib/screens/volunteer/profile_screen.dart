@@ -85,15 +85,15 @@ class ProfileScreen extends StatelessWidget {
           Align(
             alignment: Alignment.centerLeft,
             child: Chip(
-              avatar: const Icon(
+              avatar: Icon(
                 Icons.verified,
                 size: 18,
-                color: AppColors.navy,
+                color: AppColors.text(context),
               ),
               label: Text(level.name),
-              backgroundColor: Colors.white,
+              backgroundColor: AppColors.card(context),
               side: BorderSide.none,
-              labelStyle: const TextStyle(color: AppColors.navy),
+              labelStyle: TextStyle(color: AppColors.text(context)),
             ),
           ),
           const SizedBox(height: 8),
@@ -185,8 +185,8 @@ class ProfileScreen extends StatelessWidget {
             height: 52,
             child: FilledButton.icon(
               style: FilledButton.styleFrom(
-                backgroundColor: AppColors.navy,
-                foregroundColor: AppColors.lime,
+                backgroundColor: AppColors.accent(context),
+                foregroundColor: AppColors.onAccent(context),
               ),
               onPressed: () => Navigator.push(
                 context,
@@ -222,17 +222,17 @@ class _StatCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 14),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.card(context),
         borderRadius: BorderRadius.circular(18),
       ),
       child: Column(
         children: [
           Text(
             value,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w800,
-              color: AppColors.navy,
+              color: AppColors.text(context),
             ),
           ),
           Text(
@@ -258,7 +258,7 @@ class _HistoryTile extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.card(context),
         borderRadius: BorderRadius.circular(18),
       ),
       child: Row(
@@ -270,9 +270,9 @@ class _HistoryTile extends StatelessWidget {
                 Text(
                   tx.title,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontWeight: FontWeight.w700,
-                    color: AppColors.navy,
+                    color: AppColors.text(context),
                   ),
                 ),
                 Text(

@@ -23,7 +23,7 @@ class DogGridCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Colors.white,
+      color: AppColors.card(context),
       borderRadius: BorderRadius.circular(24),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -41,10 +41,10 @@ class DogGridCard extends StatelessWidget {
                     dog.name,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w800,
-                      color: AppColors.navy,
+                      color: AppColors.text(context),
                     ),
                   ),
                   Text(
@@ -63,10 +63,10 @@ class DogGridCard extends StatelessWidget {
                           'Energy: ${dog.energy}',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w600,
-                            color: AppColors.navy,
+                            color: AppColors.text(context),
                           ),
                         ),
                       ),

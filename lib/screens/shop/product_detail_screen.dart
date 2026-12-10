@@ -32,7 +32,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     showModalBottomSheet(
       context: context,
       showDragHandle: true,
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.card(context),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
       ),
@@ -255,8 +255,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 height: 54,
                 child: FilledButton.icon(
                   style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.navy,
-                    foregroundColor: AppColors.lime,
+                    backgroundColor: AppColors.accent(context),
+                    foregroundColor: AppColors.onAccent(context),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(28),
                     ),
@@ -312,12 +312,12 @@ class _ShareSheetState extends State<_ShareSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
+            Text(
               'Share reward',
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.w800,
-                color: AppColors.navy,
+                color: AppColors.text(context),
               ),
             ),
             const SizedBox(height: 4),
@@ -331,7 +331,7 @@ class _ShareSheetState extends State<_ShareSheet> {
             Container(
               padding: const EdgeInsets.fromLTRB(16, 4, 4, 4),
               decoration: BoxDecoration(
-                color: AppColors.background,
+                color: AppColors.chip(context),
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Row(
@@ -339,9 +339,9 @@ class _ShareSheetState extends State<_ShareSheet> {
                   Expanded(
                     child: SelectableText(
                       widget.link,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontWeight: FontWeight.w700,
-                        color: AppColors.navy,
+                        color: AppColors.text(context),
                       ),
                     ),
                   ),

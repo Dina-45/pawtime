@@ -122,7 +122,7 @@ class _ReportCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.card(context),
         borderRadius: BorderRadius.circular(20),
       ),
       child: Column(
@@ -130,10 +130,10 @@ class _ReportCard extends StatelessWidget {
         children: [
           Text(
             '${walk.dogName} · ${walk.slot}',
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w800,
-              color: AppColors.navy,
+              color: AppColors.text(context),
             ),
           ),
           const SizedBox(height: 8),
@@ -147,7 +147,7 @@ class _ReportCard extends StatelessWidget {
                 fit: BoxFit.cover,
                 errorBuilder: (_, _, _) => Container(
                   height: 180,
-                  color: AppColors.background,
+                  color: AppColors.chip(context),
                   child: const Center(
                     child: Icon(Icons.broken_image, color: Colors.grey),
                   ),
@@ -157,7 +157,7 @@ class _ReportCard extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               '“${entry.caption}”',
-              style: const TextStyle(color: AppColors.navy),
+              style: TextStyle(color: AppColors.text(context)),
             ),
             Text(
               '${formatCoordinates(entry.latitude, entry.longitude)} · '
@@ -191,8 +191,8 @@ class _ReportCard extends StatelessWidget {
               Expanded(
                 child: FilledButton.icon(
                   style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.navy,
-                    foregroundColor: AppColors.lime,
+                    backgroundColor: AppColors.accent(context),
+                    foregroundColor: AppColors.onAccent(context),
                   ),
                   onPressed: () =>
                       context.read<WalksBloc>().add(ConfirmWalkEvent(walk.id)),
@@ -217,14 +217,14 @@ class _SimpleTile extends StatelessWidget {
     final color = switch (walk.status) {
       WalkStatus.confirmed => AppColors.green,
       WalkStatus.rejected => const Color(0xFFF7C6D9),
-      _ => AppColors.background,
+      _ => AppColors.chip(context),
     };
 
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.card(context),
         borderRadius: BorderRadius.circular(18),
       ),
       child: Row(
@@ -232,9 +232,9 @@ class _SimpleTile extends StatelessWidget {
           Expanded(
             child: Text(
               '${walk.dogName} · ${walk.slot}',
-              style: const TextStyle(
+              style: TextStyle(
                 fontWeight: FontWeight.w700,
-                color: AppColors.navy,
+                color: AppColors.text(context),
               ),
             ),
           ),
@@ -246,10 +246,10 @@ class _SimpleTile extends StatelessWidget {
             ),
             child: Text(
               walk.status.label,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
-                color: AppColors.navy,
+                color: AppColors.text(context),
               ),
             ),
           ),

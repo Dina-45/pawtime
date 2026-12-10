@@ -58,7 +58,7 @@ class CartScreen extends StatelessWidget {
                           margin: const EdgeInsets.only(bottom: 8),
                           padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
-                            color: Colors.white,
+                            color: AppColors.card(context),
                             borderRadius: BorderRadius.circular(18),
                           ),
                           child: Row(
@@ -83,9 +83,9 @@ class CartScreen extends StatelessWidget {
                                     Text(
                                       r.name,
                                       overflow: TextOverflow.ellipsis,
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontWeight: FontWeight.w700,
-                                        color: AppColors.navy,
+                                        color: AppColors.text(context),
                                       ),
                                     ),
                                     Text(
