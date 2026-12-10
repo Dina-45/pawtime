@@ -13,11 +13,12 @@ abstract class WalksEvent extends Equatable {
 class BookWalkEvent extends WalksEvent {
   final String dogName;
   final String slot;
+  final DateTime? date; // day of the walk, null = today
 
-  const BookWalkEvent({required this.dogName, required this.slot});
+  const BookWalkEvent({required this.dogName, required this.slot, this.date});
 
   @override
-  List<Object?> get props => [dogName, slot];
+  List<Object?> get props => [dogName, slot, date];
 }
 
 class CancelWalkEvent extends WalksEvent {

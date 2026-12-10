@@ -52,6 +52,22 @@ void main() {
       },
     );
 
+    test('after staff confirms, the dog can be booked again', () async {
+      final bloc = WalksBloc();
+      bloc.add(const BookWalkEvent(dogName: 'Max', slot: '10:30'));
+      bloc.add(const ReportWalkEvent('Max'));
+      await _settle();
+      bloc.add(ConfirmWalkEvent(bloc.state.bookingFor('Max')!.id));
+      await _settle();
+
+      final tomorrow = DateTime.now().add(const Duration(days: 1));
+      bloc.add(BookWalkEvent(dogName: 'Max', slot: '12:00', date: tomorrow));
+      await _settle();
+      expect(bloc.state.bookings.length, 2);
+      expect(bloc.state.activeFor('Max')!.slot, '12:00');
+      await bloc.close();
+    });
+
     test('staff cannot confirm a walk without a photo report', () async {
       final bloc = WalksBloc();
       bloc.add(const BookWalkEvent(dogName: 'Max', slot: '10:00'));

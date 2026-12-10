@@ -11,6 +11,7 @@ import 'package:pawtime/blocs/walks/walks_bloc.dart';
 import 'package:pawtime/blocs/walks/walks_state.dart';
 import 'package:pawtime/models/dog.dart';
 import 'package:pawtime/theme/app_colors.dart';
+import 'package:pawtime/utils/formatters.dart';
 import 'package:pawtime/widgets/dog_card.dart';
 import 'package:pawtime/widgets/dog_grid_card.dart';
 import 'package:pawtime/widgets/dog_image.dart';
@@ -289,7 +290,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ],
         ),
         const SizedBox(height: 16),
-        _NextWalkCard(walk: walks.todayWalk, onOpen: _openDetails),
+        _NextWalkCard(walk: walks.nextWalk, onOpen: _openDetails),
         const SizedBox(height: 20),
         const Text(
           'Dogs waiting for a walk',
@@ -330,7 +331,7 @@ class _NextWalkCard extends StatelessWidget {
           const SizedBox(height: 10),
           if (booking == null || dog == null)
             const Text(
-              'No walk booked today.\nChoose a dog below and pick a time.',
+              'No walks booked yet.\nChoose a dog below and pick a day and time.',
               style: TextStyle(color: Colors.white, height: 1.4),
             )
           else ...[
@@ -355,8 +356,8 @@ class _NextWalkCard extends StatelessWidget {
                       ),
                       Text(
                         booking.status == WalkStatus.booked
-                            ? 'Today, ${booking.slot} · 45 min'
-                            : 'Today, ${booking.slot} · ${booking.status.label}',
+                            ? '${formatDay(booking.date)}, ${booking.slot} · 45 min'
+                            : '${formatDay(booking.date)}, ${booking.slot} · ${booking.status.label}',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(color: Colors.white70),

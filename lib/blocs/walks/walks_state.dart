@@ -30,12 +30,10 @@ class WalkBooking extends Equatable {
     this.status = WalkStatus.booked,
   });
 
-  bool get isToday {
-    final now = DateTime.now();
-    return date.year == now.year &&
-        date.month == now.month &&
-        date.day == now.day;
-  }
+  bool isOn(DateTime day) =>
+      date.year == day.year && date.month == day.month && date.day == day.day;
+
+  bool get isToday => isOn(DateTime.now());
 
   // The volunteer can (re)send a photo report
   bool get canReport =>
@@ -85,19 +83,49 @@ class WalksState extends Equatable {
 
   const WalksState({this.bookings = const [], this.error});
 
+  // Latest booking of this dog, any status (also finished ones).
   WalkBooking? bookingFor(String dogName) {
-    for (final b in bookings) {
+    for (final b in bookings.reversed) {
       if (b.dogName == dogName) return b;
     }
     return null;
   }
 
-  // Rule "one dog per day": there can be only one walk today.
-  WalkBooking? get todayWalk {
+  // Rule: a dog has at most ONE active booking.
+  // A walk confirmed by staff is finished history and does not block.
+  WalkBooking? activeFor(String dogName) {
     for (final b in bookings) {
-      if (b.isToday) return b;
+      if (b.dogName == dogName && b.status != WalkStatus.confirmed) return b;
     }
     return null;
+  }
+
+  // Rule "one dog per day": there can be only one walk on each day.
+  WalkBooking? walkOn(DateTime day) {
+    for (final b in bookings) {
+      if (b.isOn(day)) return b;
+    }
+    return null;
+  }
+
+  WalkBooking? get todayWalk => walkOn(DateTime.now());
+
+  // The closest walk from today on that is not finished yet (for the Feed).
+  WalkBooking? get nextWalk {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final upcoming =
+        bookings
+            .where(
+              (b) =>
+                  !b.date.isBefore(today) && b.status != WalkStatus.confirmed,
+            )
+            .toList()
+          ..sort((a, b) {
+            final byDay = a.date.compareTo(b.date);
+            return byDay != 0 ? byDay : a.slot.compareTo(b.slot);
+          });
+    return upcoming.isEmpty ? null : upcoming.first;
   }
 
   List<WalkBooking> withStatus(WalkStatus status) =>

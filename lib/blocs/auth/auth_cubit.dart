@@ -20,7 +20,7 @@ class AuthCubit extends Cubit<AuthState> {
   // Fake user database (there is no backend yet)
   static const _accounts = {
     volunteerEmail: _Account(testPassword, 'Aliya', UserRole.volunteer),
-    staffEmail: _Account(testPassword, 'Dana (staff)', UserRole.staff),
+    staffEmail: _Account(testPassword, 'Dina (staff)', UserRole.staff),
   };
 
   Future<void> login(String email, String password) async {

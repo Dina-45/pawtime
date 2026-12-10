@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pawtime/blocs/walks/walks_event.dart';
 import 'package:pawtime/blocs/walks/walks_state.dart';
 import 'package:pawtime/services/storage_service.dart';
+import 'package:pawtime/utils/formatters.dart';
 
 // All walk rules live here, not in the widgets.
 // Bookings are saved to disk, so they survive an app restart.
@@ -39,35 +40,38 @@ class WalksBloc extends Bloc<WalksEvent, WalksState> {
   }
 
   void _onBook(BookWalkEvent event, Emitter<WalksState> emit) {
-    // Rule: each dog can be booked only once
-    if (state.bookingFor(event.dogName) != null) {
+    // Rule: one active booking per dog (until staff confirms the walk)
+    if (state.activeFor(event.dogName) != null) {
       _fail(emit, '${event.dogName} is already booked.');
       return;
     }
 
     // Rule: one dog per day
-    final today = state.todayWalk;
-    if (today != null) {
+    final now = DateTime.now();
+    final picked = event.date ?? now;
+    final day = DateTime(picked.year, picked.month, picked.day);
+    final sameDay = state.walkOn(day);
+    if (sameDay != null) {
       _fail(
         emit,
-        'One dog per day: you already walk ${today.dogName} today at ${today.slot}.',
+        'One dog per day: you already walk ${sameDay.dogName} '
+        '${formatDay(day)} at ${sameDay.slot}.',
       );
       return;
     }
 
-    final now = DateTime.now();
     final booking = WalkBooking(
       id: '${event.dogName}_${now.millisecondsSinceEpoch}',
       dogName: event.dogName,
       slot: event.slot,
-      date: now,
+      date: day,
     );
     // New list, the old one is not changed
     emit(WalksState(bookings: [...state.bookings, booking]));
   }
 
   void _onCancel(CancelWalkEvent event, Emitter<WalksState> emit) {
-    final booking = state.bookingFor(event.dogName);
+    final booking = state.activeFor(event.dogName);
     if (booking == null) return;
     if (!booking.canCancel) {
       _fail(emit, 'This walk is already reported and cannot be cancelled.');
@@ -83,7 +87,7 @@ class WalksBloc extends Bloc<WalksEvent, WalksState> {
   }
 
   void _onReport(ReportWalkEvent event, Emitter<WalksState> emit) {
-    final booking = state.bookingFor(event.dogName);
+    final booking = state.activeFor(event.dogName);
     if (booking == null || !booking.canReport) return;
     _setStatus(emit, booking.id, WalkStatus.reported);
   }

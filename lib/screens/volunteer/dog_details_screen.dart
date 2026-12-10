@@ -6,6 +6,7 @@ import 'package:pawtime/blocs/walks/walks_event.dart';
 import 'package:pawtime/blocs/walks/walks_state.dart';
 import 'package:pawtime/models/dog.dart';
 import 'package:pawtime/theme/app_colors.dart';
+import 'package:pawtime/utils/formatters.dart';
 import 'package:pawtime/widgets/dog_image.dart';
 
 class DogDetailsScreen extends StatefulWidget {
@@ -18,16 +19,64 @@ class DogDetailsScreen extends StatefulWidget {
 }
 
 class _DogDetailsScreenState extends State<DogDetailsScreen> {
-  static const _slots = ['10:00', '13:30', '17:00'];
+  static const _slots = [
+    '09:00',
+    '10:30',
+    '12:00',
+    '13:30',
+    '15:00',
+    '16:30',
+    '18:00',
+  ];
+  static const _daysAhead = 7; // you can book up to a week ahead
 
-  // Only the chosen chip is local UI state. The booking itself is in WalksBloc.
+  // Only the chosen day / time is local UI state.
+  // The booking itself is in WalksBloc.
+  DateTime _day = dateOnly(DateTime.now());
   String? _selectedSlot;
+
+  List<DateTime> get _days {
+    final today = dateOnly(DateTime.now());
+    return List.generate(
+      _daysAhead,
+      (i) => DateTime(today.year, today.month, today.day + i),
+    );
+  }
+
+  // A slot earlier than "now" cannot be booked for today.
+  bool _isPast(String slot) {
+    final now = DateTime.now();
+    if (dateOnly(now) != _day) return false;
+    final parts = slot.split(':');
+    final time = DateTime(
+      now.year,
+      now.month,
+      now.day,
+      int.parse(parts[0]),
+      int.parse(parts[1]),
+    );
+    return !time.isAfter(now);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    // Start on the first day that is still free (and has time left today)
+    final walks = context.read<WalksBloc>().state;
+    for (final day in _days) {
+      _day = day;
+      final dayFree = walks.walkOn(day) == null;
+      final hasTimeLeft = _slots.any((slot) => !_isPast(slot));
+      if (dayFree && hasTimeLeft) break;
+    }
+    if (walks.walkOn(_day) != null) _day = _days.first;
+  }
 
   void _book() {
     final slot = _selectedSlot;
     if (slot == null) return;
     context.read<WalksBloc>().add(
-      BookWalkEvent(dogName: widget.dog.name, slot: slot),
+      BookWalkEvent(dogName: widget.dog.name, slot: slot, date: _day),
     );
   }
 
@@ -51,38 +100,40 @@ class _DogDetailsScreenState extends State<DogDetailsScreen> {
       // React only to: an error, or THIS dog becoming booked
       listenWhen: (prev, curr) =>
           curr.error != null ||
-          (prev.bookingFor(dog.name) == null &&
-              curr.bookingFor(dog.name) != null),
+          (prev.activeFor(dog.name) == null &&
+              curr.activeFor(dog.name) != null),
       listener: (context, state) {
         if (state.error != null) {
           _snack(state.error!, color: Colors.red);
         } else {
-          final b = state.bookingFor(dog.name)!;
+          final b = state.activeFor(dog.name)!;
           _snack(
-            'Walk with ${dog.name} booked for ${b.slot}! '
+            'Walk with ${dog.name} booked: ${formatDay(b.date)} at ${b.slot}! '
             'Staff will confirm your visit at the shelter.',
           );
         }
       },
       builder: (context, state) {
-        final booking = state.bookingFor(dog.name);
-        final today = state.todayWalk;
+        final booking = state.activeFor(dog.name);
         final booked = booking != null;
-        // Rule "one dog per day": another dog is already booked today
-        final busyWithOther = !booked && today != null;
+        // If this dog is booked, show the day of that booking
+        final shownDay = booking != null ? dateOnly(booking.date) : _day;
+        // Rule "one dog per day": another dog is already booked that day
+        final otherWalk = booked ? null : state.walkOn(shownDay);
+        final busyWithOther = otherWalk != null;
         final shownSlot = booking?.slot ?? _selectedSlot;
 
         String buttonText;
         if (booking != null) {
           buttonText = booking.status == WalkStatus.booked
-              ? 'Walk booked at ${booking.slot}'
+              ? 'Booked: ${formatDay(booking.date)} at ${booking.slot}'
               : '${booking.slot} · ${booking.status.label}';
-        } else if (today != null) {
-          buttonText = 'You walk ${today.dogName} today';
+        } else if (otherWalk != null) {
+          buttonText = 'Busy that day · pick another day';
         } else if (_selectedSlot == null) {
           buttonText = 'Choose a time';
         } else {
-          buttonText = 'Book a Walk at $_selectedSlot';
+          buttonText = 'Book ${formatDay(_day)} at $_selectedSlot';
         }
 
         final canBook = !booked && !busyWithOther && _selectedSlot != null;
@@ -198,7 +249,7 @@ class _DogDetailsScreenState extends State<DogDetailsScreen> {
                                   children: [
                                     Text('• One dog per day'),
                                     SizedBox(height: 4),
-                                    Text('• Each dog can be booked only once'),
+                                    Text('• Book up to 7 days ahead'),
                                     SizedBox(height: 4),
                                     Text(
                                       '• Staff approval required before the walk',
@@ -217,7 +268,41 @@ class _DogDetailsScreenState extends State<DogDetailsScreen> {
                             ),
                             const SizedBox(height: 20),
                             const Text(
-                              'Available today',
+                              'Pick a day',
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            SizedBox(
+                              height: 64,
+                              child: ListView.separated(
+                                scrollDirection: Axis.horizontal,
+                                itemCount: _days.length,
+                                separatorBuilder: (_, _) =>
+                                    const SizedBox(width: 8),
+                                itemBuilder: (context, i) {
+                                  final day = _days[i];
+                                  final selected = day == shownDay;
+                                  final hasWalk = state.walkOn(day) != null;
+                                  return _DayChip(
+                                    day: day,
+                                    selected: selected,
+                                    hasWalk: hasWalk,
+                                    onTap: booked
+                                        ? null
+                                        : () => setState(() {
+                                            _day = day;
+                                            _selectedSlot = null;
+                                          }),
+                                  );
+                                },
+                              ),
+                            ),
+                            const SizedBox(height: 16),
+                            const Text(
+                              'Pick a time',
                               style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.w800,
@@ -232,11 +317,18 @@ class _DogDetailsScreenState extends State<DogDetailsScreen> {
                                   style: TextStyle(color: AppColors.muted),
                                 ),
                               )
-                            else if (today != null)
+                            else if (otherWalk != null)
                               Padding(
                                 padding: const EdgeInsets.only(bottom: 8),
                                 child: Text(
-                                  'One dog per day: you already walk ${today.dogName} at ${today.slot}.',
+                                  otherWalk.dogName == dog.name
+                                      ? 'You already walked ${dog.name} '
+                                            '${formatDay(shownDay)} at '
+                                            '${otherWalk.slot}. Pick another day.'
+                                      : 'One dog per day: you already walk '
+                                            '${otherWalk.dogName} '
+                                            '${formatDay(shownDay)} at '
+                                            '${otherWalk.slot}. Pick another day.',
                                   style: const TextStyle(
                                     color: AppColors.muted,
                                   ),
@@ -247,7 +339,8 @@ class _DogDetailsScreenState extends State<DogDetailsScreen> {
                               runSpacing: 8,
                               children: _slots.map((slot) {
                                 final selected = slot == shownSlot;
-                                final locked = booked || busyWithOther;
+                                final locked =
+                                    booked || busyWithOther || _isPast(slot);
                                 return GestureDetector(
                                   onTap: locked
                                       ? null
@@ -257,14 +350,14 @@ class _DogDetailsScreenState extends State<DogDetailsScreen> {
                                   child: AnimatedContainer(
                                     duration: const Duration(milliseconds: 200),
                                     padding: const EdgeInsets.symmetric(
-                                      horizontal: 18,
+                                      horizontal: 16,
                                       vertical: 12,
                                     ),
                                     decoration: BoxDecoration(
                                       color: selected
                                           ? AppColors.accent(context)
                                           : (locked
-                                                ? Colors.grey.shade200
+                                                ? AppColors.disabled(context)
                                                 : AppColors.card(context)),
                                       borderRadius: BorderRadius.circular(18),
                                     ),
@@ -274,7 +367,13 @@ class _DogDetailsScreenState extends State<DogDetailsScreen> {
                                         fontWeight: FontWeight.w700,
                                         color: selected
                                             ? AppColors.onAccent(context)
-                                            : AppColors.text(context),
+                                            : (locked
+                                                  ? AppColors.muted
+                                                  : AppColors.text(context)),
+                                        decoration:
+                                            !selected && _isPast(slot)
+                                            ? TextDecoration.lineThrough
+                                            : null,
                                       ),
                                     ),
                                   ),
@@ -336,6 +435,75 @@ class _DogDetailsScreenState extends State<DogDetailsScreen> {
           ),
         );
       },
+    );
+  }
+}
+
+// One day in the "Pick a day" row: weekday on top, date number below.
+class _DayChip extends StatelessWidget {
+  final DateTime day;
+  final bool selected;
+  final bool hasWalk; // the volunteer already has a walk that day
+  final VoidCallback? onTap;
+
+  const _DayChip({
+    required this.day,
+    required this.selected,
+    required this.hasWalk,
+    required this.onTap,
+  });
+
+  static const _weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+  @override
+  Widget build(BuildContext context) {
+    final isToday = dateOnly(DateTime.now()) == day;
+    final fg = selected ? AppColors.onAccent(context) : AppColors.text(context);
+
+    return GestureDetector(
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        width: 56,
+        decoration: BoxDecoration(
+          color: selected ? AppColors.accent(context) : AppColors.card(context),
+          borderRadius: BorderRadius.circular(18),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              isToday ? 'Today' : _weekdays[day.weekday - 1],
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+                color: selected ? fg : AppColors.muted,
+              ),
+            ),
+            const SizedBox(height: 2),
+            Text(
+              '${day.day}',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w800,
+                color: fg,
+              ),
+            ),
+            // Small dot = you already have a walk this day
+            Container(
+              width: 5,
+              height: 5,
+              margin: const EdgeInsets.only(top: 3),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: hasWalk
+                    ? (selected ? fg : AppColors.lime)
+                    : Colors.transparent,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
