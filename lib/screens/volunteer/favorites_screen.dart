@@ -25,7 +25,6 @@ class FavoritesScreen extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 26,
                   fontWeight: FontWeight.w800,
-                  color: AppColors.navy,
                 ),
               ),
               const SizedBox(height: 12),
@@ -39,7 +38,7 @@ class FavoritesScreen extends StatelessWidget {
                       Text(
                         'No favorites yet.\nTap ❤️ on a dog in the Feed.',
                         textAlign: TextAlign.center,
-                        style: TextStyle(color: Colors.black54),
+                        style: TextStyle(color: AppColors.muted),
                       ),
                     ],
                   ),

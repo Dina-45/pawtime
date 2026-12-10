@@ -103,9 +103,8 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: const Text(
           'PawTime',
-          style: TextStyle(fontWeight: FontWeight.w800, color: AppColors.navy),
+          style: TextStyle(fontWeight: FontWeight.w800),
         ),
-        backgroundColor: AppColors.background,
         scrolledUnderElevation: 0,
         actions: [
           IconButton(
@@ -219,14 +218,13 @@ class _HomeScreenState extends State<HomeScreen> {
           style: TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.w800,
-            color: AppColors.navy,
           ),
         ),
         const SizedBox(height: 4),
         const Text(
           'Pull down for new dogs or reset the list',
           textAlign: TextAlign.center,
-          style: TextStyle(color: Colors.black54),
+          style: TextStyle(color: AppColors.muted),
         ),
         const SizedBox(height: 16),
         Center(
@@ -266,14 +264,13 @@ class _HomeScreenState extends State<HomeScreen> {
                     style: const TextStyle(
                       fontSize: 26,
                       fontWeight: FontWeight.w800,
-                      color: AppColors.navy,
                     ),
                   ),
                   const Text(
                     'Who will you walk today?',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(color: Colors.black54),
+                    style: TextStyle(color: AppColors.muted),
                   ),
                 ],
               ),
@@ -302,7 +299,6 @@ class _HomeScreenState extends State<HomeScreen> {
           style: TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.w800,
-            color: AppColors.navy,
           ),
         ),
         const SizedBox(height: 12),

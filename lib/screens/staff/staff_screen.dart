@@ -54,7 +54,6 @@ class StaffScreen extends StatelessWidget {
           'Shelter staff',
           style: TextStyle(fontWeight: FontWeight.w800),
         ),
-        backgroundColor: AppColors.background,
         actions: [
           IconButton(
             tooltip: 'Log out',
@@ -71,10 +70,9 @@ class StaffScreen extends StatelessWidget {
             style: const TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.w800,
-              color: AppColors.navy,
             ),
           ),
-          const Text(Shelter.name, style: TextStyle(color: Colors.black54)),
+          const Text(Shelter.name, style: TextStyle(color: AppColors.muted)),
           const SizedBox(height: 16),
           _Section('📨 Walk reports to review (${toReview.length})'),
           if (toReview.isEmpty)
@@ -160,12 +158,15 @@ class _ReportCard extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 8),
-            Text('“${entry.caption}”'),
+            Text(
+              '“${entry.caption}”',
+              style: const TextStyle(color: AppColors.navy),
+            ),
             Text(
               '${formatCoordinates(entry.latitude, entry.longitude)} · '
               '± ${entry.accuracy.toStringAsFixed(0)} m\n'
               '${formatDateTime(entry.timestamp)}',
-              style: const TextStyle(fontSize: 12, color: Colors.black54),
+              style: const TextStyle(fontSize: 12, color: AppColors.muted),
             ),
             const SizedBox(height: 6),
             ZoneChip(
@@ -175,7 +176,7 @@ class _ReportCard extends StatelessWidget {
           ] else
             const Text(
               'No photo found for this walk.',
-              style: TextStyle(color: Colors.black54),
+              style: TextStyle(color: AppColors.muted),
             ),
           const SizedBox(height: 12),
           Row(
@@ -274,7 +275,6 @@ class _Section extends StatelessWidget {
         style: const TextStyle(
           fontSize: 18,
           fontWeight: FontWeight.w800,
-          color: AppColors.navy,
         ),
       ),
     );
@@ -289,7 +289,7 @@ class _Empty extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
-      child: Text(text, style: const TextStyle(color: Colors.black54)),
+      child: Text(text, style: const TextStyle(color: AppColors.muted)),
     );
   }
 }

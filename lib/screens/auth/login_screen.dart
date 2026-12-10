@@ -81,7 +81,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const Icon(Icons.pets, size: 64, color: AppColors.navy),
+                    const Icon(Icons.pets, size: 64),
                     const SizedBox(height: 12),
                     const Text(
                       'Welcome to PawTime',
@@ -89,11 +89,11 @@ class _LoginScreenState extends State<LoginScreen> {
                       style: TextStyle(
                         fontSize: 28,
                         fontWeight: FontWeight.w800,
-                        color: AppColors.navy,
                       ),
                     ),
                     const SizedBox(height: 28),
                     TextField(
+                      style: const TextStyle(color: AppColors.navy),
                       controller: _emailController,
                       enabled: !loading,
                       keyboardType: TextInputType.emailAddress,
@@ -101,6 +101,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     const SizedBox(height: 14),
                     TextField(
+                      style: const TextStyle(color: AppColors.navy),
                       controller: _passwordController,
                       enabled: !loading,
                       obscureText: _hidePassword,

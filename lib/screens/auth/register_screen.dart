@@ -69,7 +69,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
           'Create account',
           style: TextStyle(fontWeight: FontWeight.w800),
         ),
-        backgroundColor: AppColors.background,
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -135,6 +134,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 ),
                 const SizedBox(height: 14),
                 DropdownButtonFormField<String>(
+                  style: const TextStyle(color: AppColors.navy),
+                  dropdownColor: Colors.white,
                   initialValue: _role,
                   decoration: _decoration('Role', Icons.badge),
                   items: _roles

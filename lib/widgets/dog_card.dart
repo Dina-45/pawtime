@@ -58,7 +58,7 @@ class DogCard extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                           fontSize: 13,
-                          color: Colors.black54,
+                          color: AppColors.muted,
                         ),
                       ),
                       const SizedBox(height: 8),

@@ -55,6 +55,8 @@ class _MyWalksScreenState extends State<MyWalksScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(
+              textColor: AppColors.navy,
+              iconColor: AppColors.navy,
               leading: const Icon(Icons.photo_camera),
               title: const Text('Take photo'),
               onTap: () {
@@ -63,6 +65,8 @@ class _MyWalksScreenState extends State<MyWalksScreen> {
               },
             ),
             ListTile(
+              textColor: AppColors.navy,
+              iconColor: AppColors.navy,
               leading: const Icon(Icons.photo_library),
               title: const Text('Pick from gallery'),
               onTap: () {
@@ -253,7 +257,6 @@ class _MyWalksScreenState extends State<MyWalksScreen> {
             style: TextStyle(
               fontSize: 26,
               fontWeight: FontWeight.w800,
-              color: AppColors.navy,
             ),
           ),
           const SizedBox(height: 12),
@@ -264,7 +267,6 @@ class _MyWalksScreenState extends State<MyWalksScreen> {
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w800,
-              color: AppColors.navy,
             ),
           ),
           const SizedBox(height: 8),
@@ -313,6 +315,7 @@ class _MyWalksScreenState extends State<MyWalksScreen> {
           ),
           const Divider(height: 32),
           TextField(
+            style: const TextStyle(color: AppColors.navy),
             controller: _captionController,
             textCapitalization: TextCapitalization.sentences,
             decoration: InputDecoration(
@@ -354,7 +357,6 @@ class _MyWalksScreenState extends State<MyWalksScreen> {
             style: const TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w800,
-              color: AppColors.navy,
             ),
           ),
           const SizedBox(height: 8),
@@ -364,7 +366,7 @@ class _MyWalksScreenState extends State<MyWalksScreen> {
               child: Text(
                 'No entries yet. Your walk photos will appear here.',
                 textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.black54),
+                style: TextStyle(color: AppColors.muted),
               ),
             )
           else
@@ -401,7 +403,7 @@ class _MyWalksScreenState extends State<MyWalksScreen> {
                     SizedBox(height: 8),
                     Text(
                       'Tap to add a photo from your walk',
-                      style: TextStyle(color: Colors.black54),
+                      style: TextStyle(color: AppColors.muted),
                     ),
                   ],
                 )
@@ -424,14 +426,17 @@ class _MyWalksScreenState extends State<MyWalksScreen> {
             child: CircularProgressIndicator(strokeWidth: 2),
           ),
           SizedBox(width: 12),
-          Text('Getting GPS lock...'),
+          Text(
+            'Getting GPS lock...',
+            style: TextStyle(color: AppColors.navy),
+          ),
         ],
       );
     } else if (position == null) {
       child = Text(
         _locationError ?? 'No location yet. Tap "Fetch Current GPS Location".',
         style: TextStyle(
-          color: _locationError != null ? Colors.red : Colors.black54,
+          color: _locationError != null ? Colors.red : AppColors.muted,
         ),
       );
     } else {
@@ -482,7 +487,7 @@ class _InfoRow extends StatelessWidget {
         children: [
           SizedBox(
             width: 120,
-            child: Text(label, style: const TextStyle(color: Colors.black54)),
+            child: Text(label, style: const TextStyle(color: AppColors.muted)),
           ),
           Expanded(
             child: Text(
@@ -605,11 +610,11 @@ class _DiaryTile extends StatelessWidget {
                 ),
                 Text(
                   formatCoordinates(entry.latitude, entry.longitude),
-                  style: const TextStyle(fontSize: 12, color: Colors.black54),
+                  style: const TextStyle(fontSize: 12, color: AppColors.muted),
                 ),
                 Text(
                   '${formatDateTime(entry.timestamp)} · ${inZone ? '🏠' : '⚠️'} ${formatDistance(entry.distanceToShelter)}',
-                  style: const TextStyle(fontSize: 12, color: Colors.black54),
+                  style: const TextStyle(fontSize: 12, color: AppColors.muted),
                 ),
                 if (entry.dogName != null)
                   Text(

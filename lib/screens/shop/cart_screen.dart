@@ -20,7 +20,6 @@ class CartScreen extends StatelessWidget {
             'Cart (${cart.count})',
             style: const TextStyle(fontWeight: FontWeight.w800),
           ),
-          backgroundColor: AppColors.background,
         ),
         body: cart.items.isEmpty
             ? const Center(
@@ -38,12 +37,11 @@ class CartScreen extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w800,
-                        color: AppColors.navy,
                       ),
                     ),
                     Text(
                       'Go back and pick some rewards',
-                      style: TextStyle(color: Colors.black54),
+                      style: TextStyle(color: AppColors.muted),
                     ),
                   ],
                 ),
@@ -94,7 +92,7 @@ class CartScreen extends StatelessWidget {
                                       '${r.cost} pts',
                                       style: const TextStyle(
                                         fontSize: 12,
-                                        color: Colors.black54,
+                                        color: AppColors.muted,
                                       ),
                                     ),
                                   ],

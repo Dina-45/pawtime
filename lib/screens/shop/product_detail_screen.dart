@@ -77,7 +77,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           'Reward',
           style: TextStyle(fontWeight: FontWeight.w800),
         ),
-        backgroundColor: AppColors.background,
         actions: [
           IconButton(
             tooltip: 'Share',
@@ -157,7 +156,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                         width: active ? 24 : 8,
                         height: 8,
                         decoration: BoxDecoration(
-                          color: active ? AppColors.navy : Colors.black26,
+                          color: active
+                              ? Theme.of(context).colorScheme.onSurface
+                              : Colors.grey,
                           borderRadius: BorderRadius.circular(4),
                         ),
                       );
@@ -193,7 +194,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                           style: const TextStyle(
                             fontSize: 22,
                             fontWeight: FontWeight.w800,
-                            color: AppColors.navy,
                           ),
                         ),
                         const SizedBox(height: 8),
@@ -207,7 +207,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                             const SizedBox(width: 4),
                             Text(
                               '${p.rating.toStringAsFixed(1)} · ${p.reviewCount} reviews',
-                              style: const TextStyle(color: Colors.black54),
+                              style: const TextStyle(color: AppColors.muted),
                             ),
                           ],
                         ),
@@ -217,14 +217,13 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                           style: const TextStyle(
                             fontSize: 28,
                             fontWeight: FontWeight.w900,
-                            color: AppColors.navy,
                           ),
                         ),
                         Text(
                           'Partner store price: \$${p.price.toStringAsFixed(2)}',
                           style: const TextStyle(
                             fontSize: 12,
-                            color: Colors.black54,
+                            color: AppColors.muted,
                           ),
                         ),
                         const SizedBox(height: 16),
@@ -233,7 +232,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.w800,
-                            color: AppColors.navy,
                           ),
                         ),
                         const SizedBox(height: 6),
@@ -327,7 +325,7 @@ class _ShareSheetState extends State<_ShareSheet> {
               widget.title,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(color: Colors.black54),
+              style: const TextStyle(color: AppColors.muted),
             ),
             const SizedBox(height: 16),
             Container(
@@ -360,7 +358,7 @@ class _ShareSheetState extends State<_ShareSheet> {
                 padding: EdgeInsets.only(top: 8),
                 child: Text(
                   'Link copied to clipboard',
-                  style: TextStyle(fontSize: 12, color: Colors.black54),
+                  style: TextStyle(fontSize: 12, color: AppColors.muted),
                 ),
               ),
           ],

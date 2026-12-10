@@ -93,7 +93,6 @@ class _DogDetailsScreenState extends State<DogDetailsScreen> {
               dog.name,
               style: const TextStyle(fontWeight: FontWeight.w800),
             ),
-            backgroundColor: AppColors.background,
           ),
           body: Column(
             children: [
@@ -148,12 +147,11 @@ class _DogDetailsScreenState extends State<DogDetailsScreen> {
                               style: const TextStyle(
                                 fontSize: 30,
                                 fontWeight: FontWeight.w800,
-                                color: AppColors.navy,
                               ),
                             ),
                             Text(
                               '${dog.breed} · ${dog.age} · Energy: ${dog.energy}',
-                              style: const TextStyle(color: Colors.black54),
+                              style: const TextStyle(color: AppColors.muted),
                             ),
                             const SizedBox(height: 12),
                             Wrap(
@@ -165,6 +163,9 @@ class _DogDetailsScreenState extends State<DogDetailsScreen> {
                                       label: Text(t),
                                       backgroundColor: Colors.white,
                                       side: BorderSide.none,
+                                      labelStyle: const TextStyle(
+                                        color: AppColors.navy,
+                                      ),
                                     ),
                                   )
                                   .toList(),
@@ -180,7 +181,6 @@ class _DogDetailsScreenState extends State<DogDetailsScreen> {
                               style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.w800,
-                                color: AppColors.navy,
                               ),
                             ),
                             const SizedBox(height: 8),
@@ -191,7 +191,9 @@ class _DogDetailsScreenState extends State<DogDetailsScreen> {
                                 color: Colors.white,
                                 borderRadius: BorderRadius.circular(20),
                               ),
-                              child: const Column(
+                              child: DefaultTextStyle.merge(
+                                style: const TextStyle(color: AppColors.navy),
+                                child: const Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text('• One dog per day'),
@@ -209,6 +211,7 @@ class _DogDetailsScreenState extends State<DogDetailsScreen> {
                                   ),
                                 ],
                               ),
+                              ),
                             ),
                             const SizedBox(height: 20),
                             const Text(
@@ -216,7 +219,6 @@ class _DogDetailsScreenState extends State<DogDetailsScreen> {
                               style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.w800,
-                                color: AppColors.navy,
                               ),
                             ),
                             const SizedBox(height: 8),
@@ -225,7 +227,7 @@ class _DogDetailsScreenState extends State<DogDetailsScreen> {
                                 padding: EdgeInsets.only(bottom: 8),
                                 child: Text(
                                   'You have booked this dog.',
-                                  style: TextStyle(color: Colors.black54),
+                                  style: TextStyle(color: AppColors.muted),
                                 ),
                               )
                             else if (today != null)
@@ -233,7 +235,7 @@ class _DogDetailsScreenState extends State<DogDetailsScreen> {
                                 padding: const EdgeInsets.only(bottom: 8),
                                 child: Text(
                                   'One dog per day: you already walk ${today.dogName} at ${today.slot}.',
-                                  style: const TextStyle(color: Colors.black54),
+                                  style: const TextStyle(color: AppColors.muted),
                                 ),
                               ),
                             Wrap(

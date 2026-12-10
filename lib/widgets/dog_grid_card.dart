@@ -51,7 +51,7 @@ class DogGridCard extends StatelessWidget {
                     '${dog.breed} · ${dog.age}',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 12, color: Colors.black54),
+                    style: const TextStyle(fontSize: 12, color: AppColors.muted),
                   ),
                   Row(
                     children: [

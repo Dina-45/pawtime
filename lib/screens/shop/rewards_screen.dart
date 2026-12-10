@@ -73,7 +73,6 @@ class _RewardsScreenState extends State<RewardsScreen> {
           'Rewards shop',
           style: TextStyle(fontWeight: FontWeight.w800),
         ),
-        backgroundColor: AppColors.background,
         actions: [const CartBadgeButton(), const SizedBox(width: 8)],
       ),
       body: RefreshIndicator(
@@ -147,7 +146,6 @@ class _SectionTitle extends StatelessWidget {
         style: const TextStyle(
           fontSize: 18,
           fontWeight: FontWeight.w800,
-          color: AppColors.navy,
         ),
       ),
     );
@@ -262,7 +260,7 @@ class _ShelterRewardTile extends StatelessWidget {
                   reward.description,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 12, color: Colors.black54),
+                  style: const TextStyle(fontSize: 12, color: AppColors.muted),
                 ),
                 const SizedBox(height: 4),
                 Text(
@@ -341,7 +339,7 @@ class _PartnerRewardTile extends StatelessWidget {
                           '${product.rating.toStringAsFixed(1)} (${product.reviewCount})',
                           style: const TextStyle(
                             fontSize: 12,
-                            color: Colors.black54,
+                            color: AppColors.muted,
                           ),
                         ),
                       ],
@@ -397,7 +395,7 @@ class _ErrorView extends StatelessWidget {
           Text(
             message,
             textAlign: TextAlign.center,
-            style: const TextStyle(color: Colors.black54),
+            style: const TextStyle(color: AppColors.muted),
           ),
           const SizedBox(height: 12),
           ElevatedButton.icon(
