@@ -2,11 +2,40 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:pawtime/blocs/points/points_state.dart';
 import 'package:pawtime/blocs/walks/walks_state.dart';
+import 'package:pawtime/services/storage_service.dart';
 
 // Paw Points wallet.
 // Rule: points are awarded ONLY after staff confirms a completed walk.
+// The history is saved to disk, so the balance survives an app restart.
 class PointsCubit extends Cubit<PointsState> {
-  PointsCubit() : super(const PointsState(history: _demoHistory));
+  PointsCubit({StorageService? storage})
+    : _storage = storage,
+      super(_load(storage));
+
+  final StorageService? _storage;
+
+  // First start (nothing saved yet) -> demo history.
+  static PointsState _load(StorageService? storage) {
+    if (storage == null || !storage.has(StorageService.pointsKey)) {
+      return const PointsState(history: _demoHistory);
+    }
+    return PointsState(
+      history: storage.loadList(
+        StorageService.pointsKey,
+        PointsTransaction.fromJson,
+      ),
+    );
+  }
+
+  // Called after every emit -> the history is written to disk.
+  @override
+  void onChange(Change<PointsState> change) {
+    super.onChange(change);
+    _storage?.saveList(
+      StorageService.pointsKey,
+      change.nextState.history.map((t) => t.toJson()).toList(),
+    );
+  }
 
   static const pointsPerWalk = 30;
 

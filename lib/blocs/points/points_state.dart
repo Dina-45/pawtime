@@ -14,6 +14,23 @@ class PointsTransaction extends Equatable {
     this.walkId,
   });
 
+  // ---- Local storage (JSON) ----
+
+  Map<String, dynamic> toJson() => {
+    'title': title,
+    'subtitle': subtitle,
+    'amount': amount,
+    'walkId': walkId,
+  };
+
+  factory PointsTransaction.fromJson(Map<String, dynamic> json) =>
+      PointsTransaction(
+        title: json['title'] as String,
+        subtitle: json['subtitle'] as String,
+        amount: (json['amount'] as num).toInt(),
+        walkId: json['walkId'] as String?,
+      );
+
   @override
   List<Object?> get props => [title, subtitle, amount, walkId];
 }
