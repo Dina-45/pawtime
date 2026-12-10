@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:pawtime/blocs/cart/cart_bloc.dart';
@@ -7,10 +8,12 @@ import 'package:pawtime/blocs/points/points_cubit.dart';
 import 'package:pawtime/blocs/walks/walks_bloc.dart';
 import 'package:pawtime/blocs/walks/walks_event.dart';
 import 'package:pawtime/blocs/walks/walks_state.dart';
+import 'package:pawtime/blocs/auth/auth_cubit.dart';
 import 'package:pawtime/blocs/favorites/favorites_cubit.dart';
 import 'package:pawtime/blocs/theme/theme_cubit.dart';
 import 'package:pawtime/main.dart';
 import 'package:pawtime/models/reward.dart';
+import 'package:pawtime/screens/volunteer/home_screen.dart';
 import 'package:pawtime/services/storage_service.dart';
 
 Future<void> _settle() =>
@@ -166,5 +169,31 @@ void main() {
       await theme.close();
       expect(storage.loadThemeMode(), ThemeMode.dark);
     });
+  });
+
+  testWidgets('search waits 400 ms after typing (debounce)', (tester) async {
+    await tester.pumpWidget(
+      MultiBlocProvider(
+        providers: [
+          BlocProvider(create: (_) => AuthCubit()),
+          BlocProvider(create: (_) => FavoritesCubit()),
+          BlocProvider(create: (_) => WalksBloc()),
+          BlocProvider(create: (_) => PointsCubit()),
+        ],
+        child: const MaterialApp(home: HomeScreen()),
+      ),
+    );
+    expect(find.text('Max'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'luna');
+
+    // 200 ms later: still typing time -> list not filtered yet
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(find.text('Max'), findsOneWidget);
+
+    // 400 ms after the last key press -> filtered
+    await tester.pump(const Duration(milliseconds: 250));
+    expect(find.text('Max'), findsNothing);
+    expect(find.text('Luna'), findsOneWidget);
   });
 }

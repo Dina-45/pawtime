@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -30,10 +31,56 @@ class _HomeScreenState extends State<HomeScreen> {
   bool _isGrid = false;
   int _arrivalIndex = 0;
 
+  // ---- Search with debounce ----
+  // The list is filtered only when the user STOPS typing for 400 ms,
+  // not on every key press (fewer rebuilds, no flicker).
+  static const _debounceDelay = Duration(milliseconds: 400);
+  final _searchController = TextEditingController();
+  Timer? _debounce;
+  String _query = '';
+
   @override
   void initState() {
     super.initState();
     _dogs = List.of(demoDogs);
+  }
+
+  @override
+  void dispose() {
+    _debounce?.cancel(); // stop the timer, or it fires after the screen is gone
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  void _onSearchChanged(String text) {
+    _debounce?.cancel(); // a new key press restarts the countdown
+    _debounce = Timer(_debounceDelay, () {
+      if (!mounted) return;
+      setState(() => _query = text.trim().toLowerCase());
+    });
+  }
+
+  void _clearSearch() {
+    _debounce?.cancel();
+    _searchController.clear();
+    setState(() => _query = '');
+  }
+
+  // Dogs that match the search by name, breed or tag.
+  // Matches the START of words: "r" finds "Rocky", not "Labrador".
+  // Every typed word must match: "calm lu" finds Luna.
+  List<Dog> get _visibleDogs {
+    if (_query.isEmpty) return _dogs;
+    final queryWords = _query.split(RegExp(r'\s+'));
+    return _dogs.where((dog) {
+      final dogWords = [dog.name, dog.breed, ...dog.tags]
+          .join(' ')
+          .toLowerCase()
+          .split(RegExp(r'[^a-z0-9]+'));
+      return queryWords.every(
+        (q) => dogWords.any((word) => word.startsWith(q)),
+      );
+    }).toList();
   }
 
   void _openDetails(Dog dog) {
@@ -127,10 +174,11 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildList(Widget header, Set<String> favorites) {
+    final dogs = _visibleDogs;
     return ListView.separated(
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-      itemCount: _dogs.length + 1,
+      itemCount: max(dogs.length, 1) + 1,
       separatorBuilder: (context, index) {
         if (index == 0) return const SizedBox.shrink();
         return const Padding(
@@ -140,8 +188,9 @@ class _HomeScreenState extends State<HomeScreen> {
       },
       itemBuilder: (context, index) {
         if (index == 0) return header;
+        if (dogs.isEmpty) return _NoResults(query: _query);
 
-        final dog = _dogs[index - 1];
+        final dog = dogs[index - 1];
         return Dismissible(
           key: ValueKey(dog.name),
           direction: DismissDirection.endToStart,
@@ -173,15 +222,17 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildGrid(Widget header, Set<String> favorites) {
+    final dogs = _visibleDogs;
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
       children: [
         header,
+        if (dogs.isEmpty) _NoResults(query: _query),
         GridView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
-          itemCount: _dogs.length,
+          itemCount: dogs.length,
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 2,
             crossAxisSpacing: 12,
@@ -189,7 +240,7 @@ class _HomeScreenState extends State<HomeScreen> {
             childAspectRatio: 0.72,
           ),
           itemBuilder: (context, index) {
-            final dog = _dogs[index];
+            final dog = dogs[index];
             return DogGridCard(
               dog: dog,
               isFavorite: favorites.contains(dog.name),
@@ -291,10 +342,43 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         const SizedBox(height: 16),
         _NextWalkCard(walk: walks.nextWalk, onOpen: _openDetails),
+        const SizedBox(height: 16),
+        TextField(
+          controller: _searchController,
+          onChanged: _onSearchChanged,
+          textInputAction: TextInputAction.search,
+          style: TextStyle(color: AppColors.text(context)),
+          decoration: InputDecoration(
+            hintText: 'Search by name, breed or trait',
+            prefixIcon: const Icon(Icons.search),
+            // Rebuilds only the × button while typing (no debounce needed)
+            suffixIcon: ValueListenableBuilder<TextEditingValue>(
+              valueListenable: _searchController,
+              builder: (context, value, _) => value.text.isEmpty
+                  ? const SizedBox.shrink()
+                  : IconButton(
+                      tooltip: 'Clear',
+                      icon: const Icon(Icons.close),
+                      onPressed: _clearSearch,
+                    ),
+            ),
+            filled: true,
+            fillColor: AppColors.card(context),
+            contentPadding: const EdgeInsets.symmetric(vertical: 14),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16),
+              borderSide: BorderSide.none,
+            ),
+          ),
+        ),
         const SizedBox(height: 20),
-        const Text(
-          'Dogs waiting for a walk',
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+        Text(
+          _query.isEmpty
+              ? 'Dogs waiting for a walk'
+              : 'Found ${_visibleDogs.length} for "$_query"',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
         ),
         const SizedBox(height: 12),
       ],
@@ -422,6 +506,36 @@ class _Pill extends StatelessWidget {
               fontWeight: FontWeight.w800,
               color: AppColors.navy,
             ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// Shown when the search finds nothing.
+class _NoResults extends StatelessWidget {
+  final String query;
+  const _NoResults({required this.query});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 32),
+      child: Column(
+        children: [
+          const Icon(Icons.search_off, size: 56, color: AppColors.muted),
+          const SizedBox(height: 8),
+          const Text(
+            'No dogs found',
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            'Nothing matches "$query". Try a name like "Luna" '
+            'or a trait like "calm".',
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: AppColors.muted),
           ),
         ],
       ),
