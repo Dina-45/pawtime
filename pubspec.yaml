@@ -39,6 +39,7 @@ dependencies:
   equatable: ^2.0.7
   # REST API (Rewards shop)
   http: ^1.2.2
+  shared_preferences: ^2.3.0
   # LW13: camera, gallery, GPS, runtime permissions
   image_picker: ^1.1.2
   geolocator: ^14.0.2
