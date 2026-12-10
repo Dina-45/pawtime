@@ -254,20 +254,14 @@ class _MyWalksScreenState extends State<MyWalksScreen> {
         children: [
           const Text(
             'My Walks',
-            style: TextStyle(
-              fontSize: 26,
-              fontWeight: FontWeight.w800,
-            ),
+            style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 12),
           _TodayWalkBanner(walk: todayWalk),
           const SizedBox(height: 20),
           const Text(
             '📸 Walk photo journal',
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w800,
-            ),
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 8),
           _buildPreview(),
@@ -354,10 +348,7 @@ class _MyWalksScreenState extends State<MyWalksScreen> {
           const SizedBox(height: 24),
           Text(
             '📜 Diary entries (${entries.length})',
-            style: const TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w800,
-            ),
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 8),
           if (entries.isEmpty)
@@ -426,10 +417,7 @@ class _MyWalksScreenState extends State<MyWalksScreen> {
             child: CircularProgressIndicator(strokeWidth: 2),
           ),
           SizedBox(width: 12),
-          Text(
-            'Getting GPS lock...',
-            style: TextStyle(color: AppColors.navy),
-          ),
+          Text('Getting GPS lock...', style: TextStyle(color: AppColors.navy)),
         ],
       );
     } else if (position == null) {

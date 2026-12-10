@@ -7,9 +7,8 @@ import 'package:pawtime/theme/app_colors.dart';
 /// navy in light mode, white in dark mode. Cards stay white in both.
 class AppTheme {
   static ThemeData get light => _build(
-    ColorScheme.fromSeed(
-      seedColor: AppColors.navy,
-    ).copyWith(onSurface: AppColors.navy),
+    ColorScheme.fromSeed(seedColor: AppColors.navy)
+        .copyWith(onSurface: AppColors.navy),
     AppColors.background,
   );
 

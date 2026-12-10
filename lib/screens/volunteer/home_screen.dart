@@ -215,10 +215,7 @@ class _HomeScreenState extends State<HomeScreen> {
         const Text(
           'Catalog is Empty',
           textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.w800,
-          ),
+          style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
         ),
         const SizedBox(height: 4),
         const Text(
@@ -296,10 +293,7 @@ class _HomeScreenState extends State<HomeScreen> {
         const SizedBox(height: 20),
         const Text(
           'Dogs waiting for a walk',
-          style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.w800,
-          ),
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
         ),
         const SizedBox(height: 12),
       ],

@@ -194,23 +194,25 @@ class _DogDetailsScreenState extends State<DogDetailsScreen> {
                               child: DefaultTextStyle.merge(
                                 style: const TextStyle(color: AppColors.navy),
                                 child: const Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text('• One dog per day'),
-                                  SizedBox(height: 4),
-                                  Text('• Each dog can be booked only once'),
-                                  SizedBox(height: 4),
-                                  Text(
-                                    '• Staff approval required before the walk',
-                                  ),
-                                  SizedBox(height: 4),
-                                  Text('• Walks only near the shelter (1 km)'),
-                                  SizedBox(height: 4),
-                                  Text(
-                                    '• After the walk, send a photo report in "My Walks"',
-                                  ),
-                                ],
-                              ),
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text('• One dog per day'),
+                                    SizedBox(height: 4),
+                                    Text('• Each dog can be booked only once'),
+                                    SizedBox(height: 4),
+                                    Text(
+                                      '• Staff approval required before the walk',
+                                    ),
+                                    SizedBox(height: 4),
+                                    Text(
+                                      '• Walks only near the shelter (1 km)',
+                                    ),
+                                    SizedBox(height: 4),
+                                    Text(
+                                      '• After the walk, send a photo report in "My Walks"',
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
                             const SizedBox(height: 20),
@@ -235,7 +237,9 @@ class _DogDetailsScreenState extends State<DogDetailsScreen> {
                                 padding: const EdgeInsets.only(bottom: 8),
                                 child: Text(
                                   'One dog per day: you already walk ${today.dogName} at ${today.slot}.',
-                                  style: const TextStyle(color: AppColors.muted),
+                                  style: const TextStyle(
+                                    color: AppColors.muted,
+                                  ),
                                 ),
                               ),
                             Wrap(

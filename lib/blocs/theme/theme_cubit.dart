@@ -7,11 +7,10 @@ import 'package:pawtime/services/storage_service.dart';
 // The saved mode is read in main() BEFORE runApp() and passed in here,
 // so the first frame is already drawn in the right theme (no flash).
 class ThemeCubit extends Cubit<ThemeMode> {
-  ThemeCubit({ThemeMode initial = ThemeMode.light, StorageService? storage})
-    : _storage = storage,
-      super(initial);
+  ThemeCubit({ThemeMode initial = ThemeMode.light, this.storage})
+    : super(initial);
 
-  final StorageService? _storage;
+  final StorageService? storage;
 
   bool get isDark => state == ThemeMode.dark;
 
@@ -21,6 +20,6 @@ class ThemeCubit extends Cubit<ThemeMode> {
   @override
   void onChange(Change<ThemeMode> change) {
     super.onChange(change);
-    _storage?.saveThemeMode(change.nextState);
+    storage?.saveThemeMode(change.nextState);
   }
 }

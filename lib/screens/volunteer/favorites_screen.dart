@@ -22,10 +22,7 @@ class FavoritesScreen extends StatelessWidget {
             children: [
               const Text(
                 'Favorites',
-                style: TextStyle(
-                  fontSize: 26,
-                  fontWeight: FontWeight.w800,
-                ),
+                style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800),
               ),
               const SizedBox(height: 12),
               if (saved.isEmpty)

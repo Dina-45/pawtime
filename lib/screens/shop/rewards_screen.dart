@@ -143,10 +143,7 @@ class _SectionTitle extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 8),
       child: Text(
         text,
-        style: const TextStyle(
-          fontSize: 18,
-          fontWeight: FontWeight.w800,
-        ),
+        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
       ),
     );
   }

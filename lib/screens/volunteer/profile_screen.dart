@@ -166,10 +166,7 @@ class ProfileScreen extends StatelessWidget {
           const SizedBox(height: 20),
           const Text(
             'Paw Points history',
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w800,
-            ),
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 8),
           ...points.history.map((t) => _HistoryTile(tx: t)),
