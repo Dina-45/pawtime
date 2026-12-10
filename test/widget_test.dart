@@ -1,12 +1,17 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:pawtime/blocs/cart/cart_bloc.dart';
 import 'package:pawtime/blocs/cart/cart_event.dart';
 import 'package:pawtime/blocs/points/points_cubit.dart';
 import 'package:pawtime/blocs/walks/walks_bloc.dart';
 import 'package:pawtime/blocs/walks/walks_event.dart';
 import 'package:pawtime/blocs/walks/walks_state.dart';
+import 'package:pawtime/blocs/favorites/favorites_cubit.dart';
+import 'package:pawtime/blocs/theme/theme_cubit.dart';
 import 'package:pawtime/main.dart';
 import 'package:pawtime/models/reward.dart';
+import 'package:pawtime/services/storage_service.dart';
 
 Future<void> _settle() =>
     Future<void>.delayed(const Duration(milliseconds: 20));
@@ -93,6 +98,57 @@ void main() {
       await _settle();
       expect(cart.state.count, 0);
       await cart.close();
+    });
+  });
+
+  // "Kill app & restart": a NEW bloc reads what the old one saved.
+  group('Local storage', () {
+    late StorageService storage;
+
+    setUp(() async {
+      SharedPreferences.setMockInitialValues({});
+      storage = await StorageService.init();
+    });
+
+    test('favorites survive a restart', () async {
+      final before = FavoritesCubit(storage: storage)..toggle('Max');
+      await before.close();
+
+      final after = FavoritesCubit(storage: storage);
+      expect(after.state, {'Max'});
+      await after.close();
+    });
+
+    test('walk bookings survive a restart', () async {
+      final before = WalksBloc(storage: storage)
+        ..add(const BookWalkEvent(dogName: 'Luna', slot: '13:30'));
+      await _settle();
+      await before.close();
+
+      final after = WalksBloc(storage: storage);
+      expect(after.state.bookingFor('Luna')?.slot, '13:30');
+      await after.close();
+    });
+
+    test('cart and Paw Points survive a restart', () async {
+      final cart = CartBloc(storage: storage)
+        ..add(AddRewardEvent(shelterRewards.first));
+      final points = PointsCubit(storage: storage);
+      final balance = points.spend(40, 'Volunteer pin')
+          ? points.state.balance
+          : -1;
+      await _settle();
+      await cart.close();
+      await points.close();
+
+      expect(CartBloc(storage: storage).state.count, 1);
+      expect(PointsCubit(storage: storage).state.balance, balance);
+    });
+
+    test('theme mode is saved', () async {
+      final theme = ThemeCubit(storage: storage)..toggle();
+      await theme.close();
+      expect(storage.loadThemeMode(), ThemeMode.dark);
     });
   });
 }
