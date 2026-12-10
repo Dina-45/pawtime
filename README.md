@@ -104,35 +104,79 @@ without showing a dialog (`PermissionStatus.permanentlyDenied` /
 why the permission is needed and send the user to the app settings
 (`openAppSettings()`), where only the user can turn it back on.
 
+## Milestone 4 — Local storage & offline (LW14)
+All important data is saved on the device with `shared_preferences`, so it
+survives a **force-quit and restart** of the app.
+
+| What | Where it is saved | How |
+|---|---|---|
+| Light / dark theme | `ThemeCubit` | `ThemeMode.name` string, read in `main()` **before `runApp()`** |
+| Favorite dogs | `FavoritesCubit` | list of strings |
+| Walk bookings + status | `WalksBloc` | `jsonEncode(WalkBooking.toJson())` |
+| Paw Points history | `PointsCubit` | `jsonEncode(PointsTransaction.toJson())` |
+| Rewards cart | `CartBloc` | `jsonEncode(Reward.toJson())` |
+
+- `StorageService` (`lib/services/storage_service.dart`) is the only class that
+  talks to the disk. Broken data never crashes the app: `loadList` returns an
+  empty list on `FormatException` / `TypeError`.
+- Every BLoC saves itself in `onChange()`, which runs after each `emit`, so
+  the UI code does not need to remember to save.
+- `main()` is `async`: `WidgetsFlutterBinding.ensureInitialized()` →
+  `StorageService.init()` → `loadThemeMode()` → `runApp()`. The first frame is
+  already in the right theme, without a light "flash".
+- Theme switch: **Profile → Dark theme**.
+- Tests in `test/widget_test.dart` ("Local storage" group) create a bloc,
+  change it, close it, then create a **new** bloc and check the data is back.
+
+**Kill & restart demo:** add a dog to favorites, book a walk, put a reward in
+the cart, switch to dark theme → force-quit the app → open it again and log
+in → everything is still there.
+
 ## Planned (next milestones)
 - Approve new volunteer accounts
-- Database and REST API, save the diary to local storage
+- Save the photo journal (photos need to be copied into the app folder)
 - Search and filters
 
 ## Screenshots
-| Home | Dog Details | Profile |
-|------|-------------|---------|
-| ![Home](screenshots/home.png) | ![Details](screenshots/details.png) | ![Profile](screenshots/profile.png) |
+| Home | Dog Details |
+|------|-------------|
+| ![Home](screenshots/home.png) | ![Details](screenshots/details.png) |
 
 ## Project structure
+Files are grouped **by feature** (blocs) and **by who uses the screen**
+(screens), so it is easy to find everything about one part of the app.
 ```
 lib/
-├── blocs/       # AuthCubit, WalksBloc, PointsCubit, CartBloc, FavoritesCubit, DiaryCubit
-├── utils/       # Formatters (date, coordinates, distance)
-├── models/      # Dog, Shelter, Product, Reward, DiaryEntry
-├── screens/     # Login, Register, Main, Home, Dog Details, My Walks, Staff,
-│                # Favorites, Profile, Rewards, Product detail, Cart
-├── services/    # ProductService (REST), LocationService (GPS), MediaService (camera)
-├── theme/       # App colors
-├── widgets/     # DogCard, DogGridCard, DogImage, ProductImage, PawBottomNav, ZoneChip
-└── main.dart
-assets/images/   # Dog photos
+├── main.dart                 # loads storage + theme, then runApp()
+├── blocs/                    # state management (flutter_bloc)
+│   ├── auth/                 # AuthCubit, AuthState (login, roles)
+│   ├── walks/                # WalksBloc, events, states (booking rules)
+│   ├── points/               # PointsCubit, PointsState (Paw Points)
+│   ├── cart/                 # CartBloc, events, state (rewards cart)
+│   ├── favorites/            # FavoritesCubit
+│   ├── diary/                # DiaryCubit (photo journal)
+│   └── theme/                # ThemeCubit (light / dark)
+├── models/                   # Dog, Shelter, Product, Reward, DiaryEntry
+├── screens/
+│   ├── auth/                 # Login, Register
+│   ├── volunteer/            # Main (tabs), Home, Dog details, My Walks,
+│   │                         # Favorites, Profile
+│   ├── staff/                # Staff screen (confirm walks)
+│   └── shop/                 # Rewards, Product detail, Cart
+├── services/                 # ProductService (REST), StorageService (disk),
+│                             # LocationService (GPS), MediaService (camera)
+├── theme/                    # AppColors, AppTheme (light + dark)
+├── utils/                    # Formatters (date, coordinates, distance)
+└── widgets/                  # DogCard, DogGridCard, DogImage, ProductImage,
+                              # PawBottomNav, ZoneChip, CartBadgeButton
+assets/images/                # Dog photos
 ```
 
 ## Run
 ```
 flutter pub get
 flutter run
+flutter test   # business rules + kill-and-restart storage tests
 ```
 
 ## Author
