@@ -51,6 +51,27 @@ class WalkBooking extends Equatable {
     status: status ?? this.status,
   );
 
+  // ---- Local storage (JSON) ----
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'dogName': dogName,
+    'slot': slot,
+    'date': date.toIso8601String(),
+    'status': status.name,
+  };
+
+  factory WalkBooking.fromJson(Map<String, dynamic> json) => WalkBooking(
+    id: json['id'] as String,
+    dogName: json['dogName'] as String,
+    slot: json['slot'] as String,
+    date: DateTime.parse(json['date'] as String),
+    status: WalkStatus.values.firstWhere(
+      (s) => s.name == json['status'],
+      orElse: () => WalkStatus.booked,
+    ),
+  );
+
   @override
   List<Object?> get props => [id, dogName, slot, date, status];
 }

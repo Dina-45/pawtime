@@ -2,15 +2,40 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:pawtime/blocs/walks/walks_event.dart';
 import 'package:pawtime/blocs/walks/walks_state.dart';
+import 'package:pawtime/services/storage_service.dart';
 
 // All walk rules live here, not in the widgets.
+// Bookings are saved to disk, so they survive an app restart.
 class WalksBloc extends Bloc<WalksEvent, WalksState> {
-  WalksBloc() : super(const WalksState()) {
+  WalksBloc({StorageService? storage})
+    : _storage = storage,
+      super(
+        WalksState(
+          bookings:
+              storage?.loadList(
+                StorageService.walksKey,
+                WalkBooking.fromJson,
+              ) ??
+              const [],
+        ),
+      ) {
     on<BookWalkEvent>(_onBook);
     on<CancelWalkEvent>(_onCancel);
     on<ReportWalkEvent>(_onReport);
     on<ConfirmWalkEvent>(_onConfirm);
     on<RejectWalkEvent>(_onReject);
+  }
+
+  final StorageService? _storage;
+
+  // Called after every emit -> bookings are written to disk.
+  @override
+  void onChange(Change<WalksState> change) {
+    super.onChange(change);
+    _storage?.saveList(
+      StorageService.walksKey,
+      change.nextState.bookings.map((b) => b.toJson()).toList(),
+    );
   }
 
   void _onBook(BookWalkEvent event, Emitter<WalksState> emit) {
