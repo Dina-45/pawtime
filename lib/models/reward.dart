@@ -19,6 +19,35 @@ class Reward {
     this.imageUrl,
   });
 
+  // ---- Local storage (JSON) ----
+  // Icons are not saved: shelter rewards are found again by id,
+  // partner (API) rewards get a gift icon.
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'name': name,
+    'description': description,
+    'cost': cost,
+    'color': color.toARGB32(),
+    'imageUrl': imageUrl,
+  };
+
+  factory Reward.fromJson(Map<String, dynamic> json) {
+    final id = json['id'] as String;
+    for (final reward in shelterRewards) {
+      if (reward.id == id) return reward;
+    }
+    return Reward(
+      id: id,
+      name: (json['name'] as String?) ?? 'Reward',
+      description: (json['description'] as String?) ?? '',
+      cost: ((json['cost'] as num?) ?? 0).toInt(),
+      icon: Icons.card_giftcard,
+      color: Color(((json['color'] as num?) ?? 0xFFDCF05A).toInt()),
+      imageUrl: json['imageUrl'] as String?,
+    );
+  }
+
   // Two rewards are the same if their id is the same.
   // This makes CartState comparisons (Equatable) work correctly.
   @override
