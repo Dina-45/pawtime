@@ -92,18 +92,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         color: AppColors.navy,
                       ),
                     ),
-                    const SizedBox(height: 4),
-                    const Text(
-                      'Volunteer: ${AuthCubit.volunteerEmail} / ${AuthCubit.testPassword}\n'
-                      'Shelter staff: ${AuthCubit.staffEmail} / ${AuthCubit.testPassword}',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: Colors.black54,
-                        fontSize: 12,
-                        height: 1.4,
-                      ),
-                    ),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 28),
                     TextField(
                       controller: _emailController,
                       enabled: !loading,
