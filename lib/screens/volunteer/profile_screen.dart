@@ -6,6 +6,7 @@ import 'package:pawtime/blocs/auth/auth_state.dart';
 import 'package:pawtime/blocs/diary/diary_cubit.dart';
 import 'package:pawtime/blocs/points/points_cubit.dart';
 import 'package:pawtime/blocs/points/points_state.dart';
+import 'package:pawtime/blocs/theme/theme_cubit.dart';
 import 'package:pawtime/theme/app_colors.dart';
 import 'package:pawtime/screens/auth/login_screen.dart';
 import 'package:pawtime/screens/shop/rewards_screen.dart';
@@ -27,6 +28,7 @@ class ProfileScreen extends StatelessWidget {
     final name = auth is AuthSuccess ? auth.name : 'Guest';
     final points = context.watch<PointsCubit>().state;
     final photoReports = context.watch<DiaryCubit>().state.length;
+    final isDark = context.watch<ThemeCubit>().isDark;
 
     final level = points.level;
     final next = level.next;
@@ -66,14 +68,13 @@ class ProfileScreen extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w800,
-                        color: AppColors.navy,
                       ),
                     ),
                     const Text(
                       'Volunteer since Oct 2026',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(color: Colors.black54),
+                      style: TextStyle(color: AppColors.muted),
                     ),
                   ],
                 ),
@@ -84,10 +85,15 @@ class ProfileScreen extends StatelessWidget {
           Align(
             alignment: Alignment.centerLeft,
             child: Chip(
-              avatar: const Icon(Icons.verified, size: 18),
+              avatar: const Icon(
+                Icons.verified,
+                size: 18,
+                color: AppColors.navy,
+              ),
               label: Text(level.name),
               backgroundColor: Colors.white,
               side: BorderSide.none,
+              labelStyle: const TextStyle(color: AppColors.navy),
             ),
           ),
           const SizedBox(height: 8),
@@ -163,12 +169,21 @@ class ProfileScreen extends StatelessWidget {
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w800,
-              color: AppColors.navy,
             ),
           ),
           const SizedBox(height: 8),
           ...points.history.map((t) => _HistoryTile(tx: t)),
-          const SizedBox(height: 16),
+          const SizedBox(height: 8),
+          // watch -> the switch redraws; read -> only call the method on tap
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            secondary: Icon(isDark ? Icons.dark_mode : Icons.light_mode),
+            title: const Text('Dark theme'),
+            subtitle: const Text('Saved on this device'),
+            value: isDark,
+            onChanged: (_) => context.read<ThemeCubit>().toggle(),
+          ),
+          const SizedBox(height: 8),
           SizedBox(
             height: 52,
             child: FilledButton.icon(
@@ -225,7 +240,7 @@ class _StatCard extends StatelessWidget {
           ),
           Text(
             label,
-            style: const TextStyle(fontSize: 12, color: Colors.black54),
+            style: const TextStyle(fontSize: 12, color: AppColors.muted),
           ),
         ],
       ),
@@ -265,7 +280,7 @@ class _HistoryTile extends StatelessWidget {
                 ),
                 Text(
                   tx.subtitle,
-                  style: const TextStyle(fontSize: 12, color: Colors.black54),
+                  style: const TextStyle(fontSize: 12, color: AppColors.muted),
                 ),
               ],
             ),
