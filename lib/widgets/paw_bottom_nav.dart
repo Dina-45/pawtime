@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_colors.dart';
+import 'package:pawtime/theme/app_colors.dart';
 
 class PawBottomNav extends StatelessWidget {
   final int currentIndex;

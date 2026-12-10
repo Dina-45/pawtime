@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'reward.dart';
+import 'package:pawtime/models/reward.dart';
 
 // Product from fakestoreapi.com. In PawTime it is shown as a reward
 // that can be bought with Paw Points.

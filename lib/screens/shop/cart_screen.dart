@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../blocs/cart_bloc.dart';
-import '../blocs/cart_event.dart';
-import '../blocs/cart_state.dart';
-import '../blocs/points_cubit.dart';
-import '../theme/app_colors.dart';
+import 'package:pawtime/blocs/cart/cart_bloc.dart';
+import 'package:pawtime/blocs/cart/cart_event.dart';
+import 'package:pawtime/blocs/cart/cart_state.dart';
+import 'package:pawtime/blocs/points/points_cubit.dart';
+import 'package:pawtime/theme/app_colors.dart';
 
 class CartScreen extends StatelessWidget {
   const CartScreen({super.key});

@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'blocs/auth_cubit.dart';
-import 'blocs/cart_bloc.dart';
-import 'blocs/diary_cubit.dart';
-import 'blocs/favorites_cubit.dart';
-import 'blocs/points_cubit.dart';
-import 'blocs/walks_bloc.dart';
-import 'blocs/walks_state.dart';
-import 'screens/login_screen.dart';
-import 'theme/app_colors.dart';
+import 'package:pawtime/blocs/auth/auth_cubit.dart';
+import 'package:pawtime/blocs/cart/cart_bloc.dart';
+import 'package:pawtime/blocs/diary/diary_cubit.dart';
+import 'package:pawtime/blocs/favorites/favorites_cubit.dart';
+import 'package:pawtime/blocs/points/points_cubit.dart';
+import 'package:pawtime/blocs/walks/walks_bloc.dart';
+import 'package:pawtime/blocs/walks/walks_state.dart';
+import 'package:pawtime/screens/auth/login_screen.dart';
+import 'package:pawtime/theme/app_colors.dart';
 
 void main() => runApp(const PawTimeApp());
 

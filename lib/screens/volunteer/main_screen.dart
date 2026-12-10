@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../widgets/paw_bottom_nav.dart';
-import 'favorites_screen.dart';
-import 'home_screen.dart';
-import 'my_walks_screen.dart';
-import 'profile_screen.dart';
+import 'package:pawtime/widgets/paw_bottom_nav.dart';
+import 'package:pawtime/screens/volunteer/favorites_screen.dart';
+import 'package:pawtime/screens/volunteer/home_screen.dart';
+import 'package:pawtime/screens/volunteer/my_walks_screen.dart';
+import 'package:pawtime/screens/volunteer/profile_screen.dart';
 
 // Favorites and bookings now live in BLoCs, so MainScreen only switches tabs.
 class MainScreen extends StatefulWidget {

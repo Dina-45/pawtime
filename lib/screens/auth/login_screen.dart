@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../blocs/auth_cubit.dart';
-import '../blocs/auth_state.dart';
-import '../theme/app_colors.dart';
-import 'main_screen.dart';
-import 'register_screen.dart';
-import 'staff_screen.dart';
+import 'package:pawtime/blocs/auth/auth_cubit.dart';
+import 'package:pawtime/blocs/auth/auth_state.dart';
+import 'package:pawtime/theme/app_colors.dart';
+import 'package:pawtime/screens/volunteer/main_screen.dart';
+import 'package:pawtime/screens/auth/register_screen.dart';
+import 'package:pawtime/screens/staff/staff_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});

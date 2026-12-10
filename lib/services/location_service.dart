@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:geolocator/geolocator.dart';
 
-import '../models/shelter.dart';
+import 'package:pawtime/models/shelter.dart';
 
 enum LocationIssue { serviceDisabled, denied, deniedForever, timeout, unknown }
 

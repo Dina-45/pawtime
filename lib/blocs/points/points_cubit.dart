@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'points_state.dart';
-import 'walks_state.dart';
+import 'package:pawtime/blocs/points/points_state.dart';
+import 'package:pawtime/blocs/walks/walks_state.dart';
 
 // Paw Points wallet.
 // Rule: points are awarded ONLY after staff confirms a completed walk.

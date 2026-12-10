@@ -3,18 +3,18 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../blocs/auth_cubit.dart';
-import '../blocs/auth_state.dart';
-import '../blocs/favorites_cubit.dart';
-import '../blocs/points_cubit.dart';
-import '../blocs/walks_bloc.dart';
-import '../blocs/walks_state.dart';
-import '../models/dog.dart';
-import '../theme/app_colors.dart';
-import '../widgets/dog_card.dart';
-import '../widgets/dog_grid_card.dart';
-import '../widgets/dog_image.dart';
-import 'dog_details_screen.dart';
+import 'package:pawtime/blocs/auth/auth_cubit.dart';
+import 'package:pawtime/blocs/auth/auth_state.dart';
+import 'package:pawtime/blocs/favorites/favorites_cubit.dart';
+import 'package:pawtime/blocs/points/points_cubit.dart';
+import 'package:pawtime/blocs/walks/walks_bloc.dart';
+import 'package:pawtime/blocs/walks/walks_state.dart';
+import 'package:pawtime/models/dog.dart';
+import 'package:pawtime/theme/app_colors.dart';
+import 'package:pawtime/widgets/dog_card.dart';
+import 'package:pawtime/widgets/dog_grid_card.dart';
+import 'package:pawtime/widgets/dog_image.dart';
+import 'package:pawtime/screens/volunteer/dog_details_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_colors.dart';
-import '../utils/formatters.dart';
+import 'package:pawtime/theme/app_colors.dart';
+import 'package:pawtime/utils/formatters.dart';
 
 // Green = inside the 1 km walk zone around the shelter, yellow = outside.
 class ZoneChip extends StatelessWidget {

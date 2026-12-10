@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../blocs/favorites_cubit.dart';
-import '../models/dog.dart';
-import '../theme/app_colors.dart';
-import '../widgets/dog_card.dart';
-import 'dog_details_screen.dart';
+import 'package:pawtime/blocs/favorites/favorites_cubit.dart';
+import 'package:pawtime/models/dog.dart';
+import 'package:pawtime/theme/app_colors.dart';
+import 'package:pawtime/widgets/dog_card.dart';
+import 'package:pawtime/screens/volunteer/dog_details_screen.dart';
 
 class FavoritesScreen extends StatelessWidget {
   const FavoritesScreen({super.key});

@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../models/diary_entry.dart';
+import 'package:pawtime/models/diary_entry.dart';
 
 // Offline walk photo journal (kept in memory while the app runs).
 class DiaryCubit extends Cubit<List<DiaryEntry>> {

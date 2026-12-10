@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../blocs/cart_bloc.dart';
-import '../blocs/cart_state.dart';
-import '../screens/cart_screen.dart';
+import 'package:pawtime/blocs/cart/cart_bloc.dart';
+import 'package:pawtime/blocs/cart/cart_state.dart';
+import 'package:pawtime/screens/shop/cart_screen.dart';
 
 // AppBar cart icon with a LIVE counter.
 // Used on several routes (Rewards shop, Product detail): every copy listens

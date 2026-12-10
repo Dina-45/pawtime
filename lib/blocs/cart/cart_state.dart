@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-import '../models/reward.dart';
+import 'package:pawtime/models/reward.dart';
 
 // Immutable state of the rewards cart: items, totalPrice, count.
 // Prices are in Paw Points. The balance itself lives in PointsCubit.

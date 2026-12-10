@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pawtime/blocs/cart_bloc.dart';
-import 'package:pawtime/blocs/cart_event.dart';
-import 'package:pawtime/blocs/points_cubit.dart';
-import 'package:pawtime/blocs/walks_bloc.dart';
-import 'package:pawtime/blocs/walks_event.dart';
-import 'package:pawtime/blocs/walks_state.dart';
+import 'package:pawtime/blocs/cart/cart_bloc.dart';
+import 'package:pawtime/blocs/cart/cart_event.dart';
+import 'package:pawtime/blocs/points/points_cubit.dart';
+import 'package:pawtime/blocs/walks/walks_bloc.dart';
+import 'package:pawtime/blocs/walks/walks_event.dart';
+import 'package:pawtime/blocs/walks/walks_state.dart';
 import 'package:pawtime/main.dart';
 import 'package:pawtime/models/reward.dart';
 

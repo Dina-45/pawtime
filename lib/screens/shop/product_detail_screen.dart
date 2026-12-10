@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../blocs/cart_bloc.dart';
-import '../blocs/cart_event.dart';
-import '../models/product.dart';
-import '../theme/app_colors.dart';
-import '../widgets/cart_badge_button.dart';
-import '../widgets/product_image.dart';
+import 'package:pawtime/blocs/cart/cart_bloc.dart';
+import 'package:pawtime/blocs/cart/cart_event.dart';
+import 'package:pawtime/models/product.dart';
+import 'package:pawtime/theme/app_colors.dart';
+import 'package:pawtime/widgets/cart_badge_button.dart';
+import 'package:pawtime/widgets/product_image.dart';
 
 class ProductDetailScreen extends StatefulWidget {
   final Product product;

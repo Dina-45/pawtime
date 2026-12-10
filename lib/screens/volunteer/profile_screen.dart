@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../blocs/auth_cubit.dart';
-import '../blocs/auth_state.dart';
-import '../blocs/diary_cubit.dart';
-import '../blocs/points_cubit.dart';
-import '../blocs/points_state.dart';
-import '../theme/app_colors.dart';
-import 'login_screen.dart';
-import 'rewards_screen.dart';
+import 'package:pawtime/blocs/auth/auth_cubit.dart';
+import 'package:pawtime/blocs/auth/auth_state.dart';
+import 'package:pawtime/blocs/diary/diary_cubit.dart';
+import 'package:pawtime/blocs/points/points_cubit.dart';
+import 'package:pawtime/blocs/points/points_state.dart';
+import 'package:pawtime/theme/app_colors.dart';
+import 'package:pawtime/screens/auth/login_screen.dart';
+import 'package:pawtime/screens/shop/rewards_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});

@@ -5,18 +5,18 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
 
-import '../blocs/diary_cubit.dart';
-import '../blocs/points_cubit.dart';
-import '../blocs/walks_bloc.dart';
-import '../blocs/walks_event.dart';
-import '../blocs/walks_state.dart';
-import '../models/diary_entry.dart';
-import '../models/shelter.dart';
-import '../services/location_service.dart';
-import '../services/media_service.dart';
-import '../theme/app_colors.dart';
-import '../utils/formatters.dart';
-import '../widgets/zone_chip.dart';
+import 'package:pawtime/blocs/diary/diary_cubit.dart';
+import 'package:pawtime/blocs/points/points_cubit.dart';
+import 'package:pawtime/blocs/walks/walks_bloc.dart';
+import 'package:pawtime/blocs/walks/walks_event.dart';
+import 'package:pawtime/blocs/walks/walks_state.dart';
+import 'package:pawtime/models/diary_entry.dart';
+import 'package:pawtime/models/shelter.dart';
+import 'package:pawtime/services/location_service.dart';
+import 'package:pawtime/services/media_service.dart';
+import 'package:pawtime/theme/app_colors.dart';
+import 'package:pawtime/utils/formatters.dart';
+import 'package:pawtime/widgets/zone_chip.dart';
 
 // LW13: "Geotagged Photo Diary" adapted to PawTime.
 // After a walk the volunteer takes a photo with the dog. The photo gets GPS

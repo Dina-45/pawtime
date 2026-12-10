@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-import '../models/reward.dart';
+import 'package:pawtime/models/reward.dart';
 
 // Rewards cart events: what happened in the UI.
 // (LW12: AddProductEvent / RemoveProductEvent / ClearCartEvent —

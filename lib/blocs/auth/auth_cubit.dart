@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'auth_state.dart';
+import 'package:pawtime/blocs/auth/auth_state.dart';
 
 class _Account {
   final String password;

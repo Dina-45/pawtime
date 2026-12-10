@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../models/dog.dart';
-import '../theme/app_colors.dart';
-import 'dog_image.dart';
+import 'package:pawtime/models/dog.dart';
+import 'package:pawtime/theme/app_colors.dart';
+import 'package:pawtime/widgets/dog_image.dart';
 
 class DogCard extends StatelessWidget {
   final Dog dog;

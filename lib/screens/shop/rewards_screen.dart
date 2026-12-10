@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../blocs/cart_bloc.dart';
-import '../blocs/cart_event.dart';
-import '../blocs/points_cubit.dart';
-import '../models/product.dart';
-import '../models/reward.dart';
-import '../services/product_service.dart';
-import '../theme/app_colors.dart';
-import '../widgets/cart_badge_button.dart';
-import '../widgets/product_image.dart';
-import 'product_detail_screen.dart';
+import 'package:pawtime/blocs/cart/cart_bloc.dart';
+import 'package:pawtime/blocs/cart/cart_event.dart';
+import 'package:pawtime/blocs/points/points_cubit.dart';
+import 'package:pawtime/models/product.dart';
+import 'package:pawtime/models/reward.dart';
+import 'package:pawtime/services/product_service.dart';
+import 'package:pawtime/theme/app_colors.dart';
+import 'package:pawtime/widgets/cart_badge_button.dart';
+import 'package:pawtime/widgets/product_image.dart';
+import 'package:pawtime/screens/shop/product_detail_screen.dart';
 
 // Paw Points shop:
 // 1) rewards from the shelter (local list)

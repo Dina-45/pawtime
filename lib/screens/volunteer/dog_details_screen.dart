@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../blocs/walks_bloc.dart';
-import '../blocs/walks_event.dart';
-import '../blocs/walks_state.dart';
-import '../models/dog.dart';
-import '../theme/app_colors.dart';
-import '../widgets/dog_image.dart';
+import 'package:pawtime/blocs/walks/walks_bloc.dart';
+import 'package:pawtime/blocs/walks/walks_event.dart';
+import 'package:pawtime/blocs/walks/walks_state.dart';
+import 'package:pawtime/models/dog.dart';
+import 'package:pawtime/theme/app_colors.dart';
+import 'package:pawtime/widgets/dog_image.dart';
 
 class DogDetailsScreen extends StatefulWidget {
   final Dog dog;

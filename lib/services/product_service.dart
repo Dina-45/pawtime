@@ -4,7 +4,7 @@ import 'dart:io';
 
 import 'package:http/http.dart' as http;
 
-import '../models/product.dart';
+import 'package:pawtime/models/product.dart';
 
 class ProductException implements Exception {
   final String message;

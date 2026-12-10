@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'walks_event.dart';
-import 'walks_state.dart';
+import 'package:pawtime/blocs/walks/walks_event.dart';
+import 'package:pawtime/blocs/walks/walks_state.dart';
 
 // All walk rules live here, not in the widgets.
 class WalksBloc extends Bloc<WalksEvent, WalksState> {
