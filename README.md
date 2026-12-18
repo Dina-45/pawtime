@@ -154,9 +154,17 @@ in → everything is still there.
 - Save the photo journal (photos need to be copied into the app folder)
 
 ## Screenshots
-| Home | Dog Details | Profile |
-|------|-------------|---------|
-| ![Home](screenshots/home.png) | ![Details](screenshots/details.png) | ![Profile](screenshots/profile.png) |
+| Feed (light) | Booking: day + time | Dog details (Hero) |
+|---|---|---|
+| ![Feed](screenshots/home.png) | ![Booking](screenshots/booking.png) | ![Details](screenshots/details.png) |
+
+| Rewards — shelter | Rewards — REST API | Cart |
+|---|---|---|
+| ![Shelter rewards](screenshots/rewards_shelter.png) | ![API rewards](screenshots/rewards_api.png) | ![Cart](screenshots/cart.png) |
+
+| Feed (dark) | Profile (dark theme switch) | Staff screen |
+|---|---|---|
+| ![Feed dark](screenshots/home_dark.png) | ![Profile dark](screenshots/profile_dark.png) | ![Staff](screenshots/staff_dark.png) |
 
 ## Dependencies
 | Package | Why it is used |
