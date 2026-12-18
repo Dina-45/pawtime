@@ -52,7 +52,7 @@ Volunteer books a dog ─► walks ─► sends geotagged photo (LW13)
 | `DiaryCubit` | geotagged walk photos | My Walks, Staff screen, Profile |
 
 **Business rules live in the BLoCs, not in widgets:**
-- One dog per day; each dog can be booked only once
+- One dog per day; one active booking per dog (a confirmed walk does not block a new one)
 - A walk that already has a photo report cannot be cancelled
 - Staff can confirm or reject **only** a reported walk
 - Paw Points are given **only** for a walk confirmed by staff, and only once
@@ -132,15 +132,45 @@ survives a **force-quit and restart** of the app.
 the cart, switch to dark theme → force-quit the app → open it again and log
 in → everything is still there.
 
+## Milestone 5 — Booking, staff screen & search (final)
+- **Book up to 7 days ahead:** "Pick a day" row + 7 time slots; past slots
+  today are crossed out. Rules live in `WalksBloc._onBook`, not in the UI:
+  - one dog per day (`WalksState.walkOn(day)`),
+  - one **active** booking per dog — a walk confirmed by staff is history and
+    does not block a new booking (`WalksState.activeFor(dogName)`).
+- **Staff screen redesign:** summary card (to review / booked / confirmed),
+  "How it works" in 4 steps, sections with counters, clear empty states.
+- **Real dark mode:** cards, inputs and buttons take their colors from the
+  theme via `AppColors.card(context)`, `AppColors.text(context)`,
+  `AppColors.accent(context)`.
+- ⭐ **Bonus — search with debounce:** search field on the Feed filters dogs by
+  name, breed or trait (start of words). A `Timer` of 400 ms restarts on every
+  key press, so the list is filtered only when the user stops typing; the timer
+  is cancelled in `dispose()`. Covered by the widget test
+  `search waits 400 ms after typing (debounce)`.
+
 ## Planned (next milestones)
 - Approve new volunteer accounts
 - Save the photo journal (photos need to be copied into the app folder)
-- Search and filters
 
 ## Screenshots
-| Home | Dog Details |
-|------|-------------|
-| ![Home](screenshots/home.png) | ![Details](screenshots/details.png) |
+| Home | Dog Details | Profile |
+|------|-------------|---------|
+| ![Home](screenshots/home.png) | ![Details](screenshots/details.png) | ![Profile](screenshots/profile.png) |
+
+## Dependencies
+| Package | Why it is used |
+|---|---|
+| `flutter_bloc` | Global state: BLoC / Cubit, `BlocProvider`, `context.watch` / `context.read` |
+| `equatable` | Value equality for states and events (no extra rebuilds) |
+| `http` | REST API calls to `fakestoreapi.com` (Rewards shop) |
+| `shared_preferences` | Local storage: theme, favorites, walks, Paw Points, cart |
+| `image_picker` | Camera / gallery photo for the walk journal |
+| `geolocator` | GPS location and distance to the shelter |
+| `permission_handler` | Runtime camera / location permissions |
+| `cupertino_icons` | iOS-style icons |
+| `flutter_lints` (dev) | Recommended lint rules (`flutter analyze`) |
+| `flutter_test` (dev) | Unit and widget tests (`flutter test`) |
 
 ## Project structure
 Files are grouped **by feature** (blocs) and **by who uses the screen**
@@ -176,7 +206,7 @@ assets/images/                # Dog photos
 ```
 flutter pub get
 flutter run
-flutter test   # business rules + kill-and-restart storage tests
+flutter test   # business rules, kill-and-restart storage, debounce search
 ```
 
 ## Author
